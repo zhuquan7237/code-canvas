@@ -1,9 +1,9 @@
 'use strict';
 const ROOT = new URL('./', self.location.href);
 const CACHE_PREFIX = 'code-canvas-pwa-' + ROOT.pathname + '-';
-const RELEASE = '20261205-parity2';
+const RELEASE = '20261205-parity3';
 const CACHE = CACHE_PREFIX + RELEASE;
-const SHELL = ['./index.html?v=parity2','./styles.css?v=parity2','./app.js?v=parity2','./workbench.js?v=parity2','./library-store.js?v=parity2','./formats.js?v=parity2','./vector-fit.js?v=parity2','./manifest.webmanifest','./icon-coral-64.png','./icon-coral-touch-180.png','./icon-coral-192.png','./icon-coral-512.png','./icon-coral-maskable-512.png','./vendor/viewer-cache.json'].map(path => new URL(path, ROOT).href);
+const SHELL = ['./index.html?v=parity3','./styles.css?v=parity3','./app.js?v=parity3','./workbench.js?v=parity3','./library-store.js?v=parity3','./formats.js?v=parity3','./vector-fit.js?v=parity3','./manifest.webmanifest','./icon-coral-64.png','./icon-coral-touch-180.png','./icon-coral-192.png','./icon-coral-512.png','./icon-coral-maskable-512.png','./vendor/viewer-cache.json'].map(path => new URL(path, ROOT).href);
 const VIEWERS = SHELL.at(-1);
 let viewersPromise;
 function allowedViewer(path){

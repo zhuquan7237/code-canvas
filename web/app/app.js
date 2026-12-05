@@ -618,7 +618,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){
   const timeout=setTimeout(()=>port.port1.close(),3500);
   port.port1.onmessage=event=>{
    clearTimeout(timeout);port.port1.close();
-   offlineReady=event.data==='20261205-parity2';updateConnection();
+   offlineReady=event.data==='20261205-parity3';updateConnection();
   };
   worker.postMessage({type:'code-canvas-revision'},[port.port2]);
  };
