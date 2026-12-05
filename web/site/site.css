@@ -111,3 +111,20 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
 @keyframes switch-screen{from{opacity:.42;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes chapter-in{from{opacity:.66;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes page-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Keep mobile navigation to one line, room for the artwork before the fold. */
+.mast{background:#12141d}
+.nav-demo{white-space:nowrap}
+@media(max-width:560px){
+  .mast nav{flex-wrap:nowrap}
+  .hero{padding-top:1.9rem}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .actions>.btn{width:auto;padding-inline:.4rem;font-size:.84rem}
+  .gallery .screen{width:min(70%,254px)}
+}
+@media(max-width:320px){.mast nav a[href*="github"]{display:none}.navrow{gap:.35rem}.brand{font-size:.87rem}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy{animation-duration:.46s}
+  .gallery{animation-duration:.55s}
+  @keyframes hero-in{from{opacity:.73;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
