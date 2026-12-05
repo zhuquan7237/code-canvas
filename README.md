@@ -1,14 +1,16 @@
+<img src="web/site/media/coral-brush.webp" width="72" height="72" alt="珊瑚画笔图标">
+
 # 代码画布 · Code Canvas
 
 [English](README.en.md) · [官网](https://canvas.zhuquan.xyz/) · [安卓 APK · v0.7.2](https://github.com/zhuquan7237/code-canvas/releases/download/v0.7.2/code-canvas-0.7.2.apk) · [发行说明](https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2)
 
 **在安卓手机上预览、编辑和导出代码。** 从 AI 对话复制代码，或通过安卓分享菜单导入自己的文件。不用登录，作品留在本机。支持 Android 8.0（API 26）及以上。
 
-| 作品库 | SVG 预览 |
-| --- | --- |
-| [<img src="web/site/media/android-v072-library.webp" alt="安卓作品库" width="245">](web/site/media/android-v072-library.webp) | [<img src="web/site/media/android-v072-preview.webp" alt="安卓 SVG 预览" width="245">](web/site/media/android-v072-preview.webp) |
+| 效果预览 | 作品库 | 源码编辑 | 作品目录 |
+| --- | --- | --- | --- |
+| [<img src="web/site/media/android-gallery-preview.webp" alt="SVG 预览：夕阳下骑车的鹈鹕" width="190">](web/site/media/android-gallery-preview.webp) | [<img src="web/site/media/android-gallery-library.webp" alt="作品库网格，带 HTML 和 SVG 缩略图" width="190">](web/site/media/android-gallery-library.webp) | [<img src="web/site/media/android-gallery-code.webp" alt="同一个鹈鹕 SVG 的源码编辑界面" width="190">](web/site/media/android-gallery-code.webp) | [<img src="web/site/media/android-gallery-directory.webp" alt="作品目录侧栏，带格式筛选" width="190">](web/site/media/android-gallery-directory.webp) |
 
-截图来自正式发布的 v0.7.2 APK 在 Android 模拟器中的运行画面，原图 900 × 2000。[看安卓短演示](https://canvas.zhuquan.xyz/#workflow)。
+以上是安卓版应用截图。点击图片查看原尺寸，也可以到[官网切换浏览](https://canvas.zhuquan.xyz/#android-gallery)。另附的预览切源码短片录自安卓模拟器。
 
 ## 安卓版能做什么
 

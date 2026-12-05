@@ -1,14 +1,16 @@
+<img src="web/site/media/coral-brush.webp" width="72" height="72" alt="Coral Brush app icon">
+
 # Code Canvas for Android
 
 [简体中文](README.md) · [Product site](https://canvas.zhuquan.xyz/en/) · [Android APK · v0.7.2](https://github.com/zhuquan7237/code-canvas/releases/download/v0.7.2/code-canvas-0.7.2.apk) · [Release notes](https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2)
 
 **Preview, edit, and export code on your Android phone.** Paste a snippet from an AI chat or import a file with Android sharing. No account required; your work stays on the device. Requires Android 8.0 (API 26) or later.
 
-| Library | SVG preview |
-| --- | --- |
-| [<img src="web/site/media/android-v072-library.webp" alt="Native Android library" width="245">](web/site/media/android-v072-library.webp) | [<img src="web/site/media/android-v072-preview.webp" alt="Native Android SVG preview" width="245">](web/site/media/android-v072-preview.webp) |
+| Preview | Library | Source | Directory |
+| --- | --- | --- | --- |
+| [<img src="web/site/media/android-gallery-preview.webp" alt="SVG preview of a pelican riding a bicycle at sunset" width="190">](web/site/media/android-gallery-preview.webp) | [<img src="web/site/media/android-gallery-library.webp" alt="Project grid with HTML and SVG thumbnails" width="190">](web/site/media/android-gallery-library.webp) | [<img src="web/site/media/android-gallery-code.webp" alt="The source editor for the same pelican SVG" width="190">](web/site/media/android-gallery-code.webp) | [<img src="web/site/media/android-gallery-directory.webp" alt="Project directory drawer with format filtering" width="190">](web/site/media/android-gallery-directory.webp) |
 
-Captures from the v0.7.2 release APK running in an Android emulator, at 900 × 2000. [Watch the short Android recording](https://canvas.zhuquan.xyz/en/#workflow).
+Android app screenshots. Click an image for its original dimensions, or [browse the interactive gallery](https://canvas.zhuquan.xyz/en/#android-gallery). The separate preview-to-source video was recorded in an Android emulator.
 
 ## What Android can do
 

@@ -6,21 +6,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="把 AI 对话里的代码或手机里的文件带进来。先预览，再改动，最后导出。文件和草稿留在本机，无需登录。">
 <link rel="canonical" href="https://canvas.zhuquan.xyz/">
-<link rel="icon" href="./app/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./site.css?v=20261205b">
+<link rel="icon" href="./media/coral-brush-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="./site.css?v=20261205c">
+<script src="./gallery.js?v=20261205c" defer></script>
 <title>代码画布 · Android</title>
 <link rel="alternate" hreflang="zh-CN" href="https://canvas.zhuquan.xyz/">
 <link rel="alternate" hreflang="en" href="https://canvas.zhuquan.xyz/en/">
 <meta property="og:title" content="代码画布 · Android">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://canvas.zhuquan.xyz/media/android-v072-preview.webp">
+<meta property="og:image" content="https://canvas.zhuquan.xyz/media/android-gallery-preview.webp">
 <meta property="og:image:alt" content="代码画布安卓版 SVG 预览">
 
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="mast"><div class="wrap navrow">
-<a class="brand" href="./"><img src="./app/icon.svg" alt="" width="30" height="30">代码画布</a>
+<a class="brand" href="./"><img src="./media/coral-brush.webp" alt="" width="38" height="38">代码画布</a>
 <nav aria-label="主要导航"><a href="#workflow">看使用流程</a><a href="https://github.com/zhuquan7237/code-canvas">GitHub</a><a href="./en/" lang="en" hreflang="en">English</a></nav>
 </div></header>
 <main id="main" class="wrap">
@@ -31,13 +32,23 @@
 <div class="actions"><a class="btn primary" href="https://github.com/zhuquan7237/code-canvas/releases/download/v0.7.2/code-canvas-0.7.2.apk">下载安卓 APK <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#workflow">看使用流程 <span aria-hidden="true">↘</span></a></div>
 <p class="fine"><a href="https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2">v0.7.2</a><span aria-hidden="true"> · </span>Android 8.0 及以上</p>
 </div>
-<figure class="product" aria-label="安卓版画面">
-  <div class="product-label"><span>01 / ANDROID</span><span>v0.7.2</span></div>
-  <a class="screen" href="./media/android-v072-preview.webp" aria-label="打开原尺寸安卓预览截图">
-    <img src="./media/android-v072-preview.webp" alt="代码画布安卓原生预览界面" width="900" height="2000" fetchpriority="high" />
-  </a>
-  <figcaption>Android v0.7.2 · 模拟器原生截图 <span>点图查看原尺寸 ↗</span></figcaption>
-</figure>
+<section class="product gallery" id="android-gallery" aria-label="代码画布，实际用起来">
+  <div class="product-label"><span>安卓应用截图</span><span>ANDROID</span></div>
+  <div class="gallery-nav" data-gallery-nav aria-label="代码画布，实际用起来"><a id="tab-preview" href="#view-preview">效果预览</a><a id="tab-library" href="#view-library">作品库</a><a id="tab-code" href="#view-code">源码编辑</a><a id="tab-directory" href="#view-directory">作品目录</a></div>
+  <div class="gallery-slides"><figure class="gallery-panel gallery-preview" id="view-preview" data-scene="preview">
+  <a class="screen" href="./media/android-gallery-preview.webp" aria-label="查看原尺寸: 效果预览"><img src="./media/android-gallery-preview.webp" alt="SVG 预览：夕阳下骑车的鹈鹕" width="954" height="2048" fetchpriority="high" loading="eager" decoding="async"></a>
+  <figcaption><span><strong>效果预览</strong> · 不用离开应用，在手机上缩放 SVG、检查构图。</span><a href="./media/android-gallery-preview.webp">查看原尺寸</a></figcaption>
+</figure><figure class="gallery-panel gallery-library" id="view-library" data-scene="library">
+  <a class="screen" href="./media/android-gallery-library.webp" aria-label="查看原尺寸: 作品库"><img src="./media/android-gallery-library.webp" alt="作品库网格，带 HTML 和 SVG 缩略图" width="955" height="2048" loading="lazy" decoding="async"></a>
+  <figcaption><span><strong>作品库</strong> · 用缩略图找作品，搜索文件名或代码内容。</span><a href="./media/android-gallery-library.webp">查看原尺寸</a></figcaption>
+</figure><figure class="gallery-panel gallery-code" id="view-code" data-scene="code">
+  <a class="screen" href="./media/android-gallery-code.webp" aria-label="查看原尺寸: 源码编辑"><img src="./media/android-gallery-code.webp" alt="同一个鹈鹕 SVG 的源码编辑界面" width="954" height="2048" loading="lazy" decoding="async"></a>
+  <figcaption><span><strong>源码编辑</strong> · 预览和源码是同一份文件，切回代码就能接着改。</span><a href="./media/android-gallery-code.webp">查看原尺寸</a></figcaption>
+</figure><figure class="gallery-panel gallery-directory" id="view-directory" data-scene="directory">
+  <a class="screen" href="./media/android-gallery-directory.webp" aria-label="查看原尺寸: 作品目录"><img src="./media/android-gallery-directory.webp" alt="作品目录侧栏，带格式筛选" width="959" height="2048" loading="lazy" decoding="async"></a>
+  <figcaption><span><strong>作品目录</strong> · 从目录按格式筛选，快速跳到其他作品。</span><a href="./media/android-gallery-directory.webp">查看原尺寸</a></figcaption>
+</figure></div>
+</section>
 
 </section>
 <section id="workflow" class="chapter" aria-labelledby="flow-title">
@@ -48,8 +59,7 @@
 <li><h3>看清楚</h3><p>切换代码和预览。可以缩放 SVG、看 Markdown，或全屏查看 HTML。</p></li>
 <li><h3>留一份</h3><p>改完导出副本。两份已保存的文本也能在本机只读比较。</p></li>
 </ol>
-<details class="formats recording"><summary>安卓实录：从预览切到源码</summary><p>约 3 秒 · 安卓模拟器中的正式 APK，不是手机真机录像。</p><video controls playsinline preload="none" width="900" height="2000" poster="./media/android-v072-preview.webp" aria-label="安卓实录：从预览切到源码"><source src="./media/android-v072-preview-to-code.mp4" type="video/mp4"></video></details>
-<p class="fine"><a href="./media/android-v072-library.webp">查看安卓作品库原尺寸截图 ↗</a></p>
+<details class="formats recording"><summary>安卓实录：从预览切到源码</summary><p>约 3 秒 · 安卓模拟器中的正式 APK，不是手机真机录像。</p><video controls playsinline preload="none" width="900" height="2000" aria-label="安卓实录：从预览切到源码"><source src="./media/android-v072-preview-to-code.mp4" type="video/mp4"></video></details>
 </section>
 
 <section class="chapter proof" aria-labelledby="proof-title">

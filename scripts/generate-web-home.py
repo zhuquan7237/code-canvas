@@ -21,4 +21,4 @@ for lang, t in texts.items():
         path = ROOT/f'scripts/site/{key}-{lang}.html'
         parts[key] = Template(path.read_text()).substitute(base=base,repo=repo,version=version,apk=apk,canonical=r['canonical']) if path.exists() else ''
     path = SITE/('en/index.html' if lang=='en' else 'index.html')
-    path.write_text(template.substitute(**t, **parts, base=base, repo=repo, version=version, apk=apk, release=release, revision='20261205b', alternate='../' if lang=='en' else './en/', canonical=r['canonical']+('en/' if lang=='en' else '')),encoding='utf-8')
+    path.write_text(template.substitute(**t, **parts, base=base, repo=repo, version=version, apk=apk, release=release, revision='20261205c', alternate='../' if lang=='en' else './en/', canonical=r['canonical']+('en/' if lang=='en' else '')),encoding='utf-8')

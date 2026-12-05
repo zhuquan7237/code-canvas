@@ -6,21 +6,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Paste a snippet from an AI chat or bring in a file from your phone. Preview it, make a change, and export a copy. Your work stays on your device, with no account required.">
 <link rel="canonical" href="https://canvas.zhuquan.xyz/en/">
-<link rel="icon" href="../app/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=20261205b">
+<link rel="icon" href="../media/coral-brush-64.png" type="image/png" sizes="64x64">
+<link rel="stylesheet" href="../site.css?v=20261205c">
+<script src="../gallery.js?v=20261205c" defer></script>
 <title>Code Canvas for Android</title>
 <link rel="alternate" hreflang="zh-CN" href="https://canvas.zhuquan.xyz/">
 <link rel="alternate" hreflang="en" href="https://canvas.zhuquan.xyz/en/">
 <meta property="og:title" content="Code Canvas for Android">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://canvas.zhuquan.xyz/media/android-v072-preview.webp">
+<meta property="og:image" content="https://canvas.zhuquan.xyz/media/android-gallery-preview.webp">
 <meta property="og:image:alt" content="Code Canvas Android SVG preview">
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap navrow">
-<a class="brand" href="./"><img src="../app/icon.svg" alt="" width="30" height="30">Code Canvas</a>
+<a class="brand" href="./"><img src="../media/coral-brush.webp" alt="" width="38" height="38">Code Canvas</a>
 <nav aria-label="Main navigation"><a href="#workflow">See how it works</a><a href="https://github.com/zhuquan7237/code-canvas">GitHub</a><a href="../" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
 </div></header>
 <main id="main" class="wrap">
@@ -31,13 +32,23 @@
 <div class="actions"><a class="btn primary" href="https://github.com/zhuquan7237/code-canvas/releases/download/v0.7.2/code-canvas-0.7.2.apk">Download Android APK <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#workflow">See how it works <span aria-hidden="true">↘</span></a></div>
 <p class="fine"><a href="https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2">v0.7.2</a><span aria-hidden="true"> · </span>Android 8.0 or later</p>
 </div>
-<figure class="product" aria-label="Android app capture">
-  <div class="product-label"><span>01 / ANDROID</span><span>v0.7.2</span></div>
-  <a class="screen" href="../media/android-v072-preview.webp" aria-label="Open full-resolution Android preview screenshot">
-    <img src="../media/android-v072-preview.webp" alt="Native Code Canvas Android preview screen" width="900" height="2000" fetchpriority="high" />
-  </a>
-  <figcaption>Android v0.7.2 · Native app, captured in an emulator <span>Open full size ↗</span></figcaption>
-</figure>
+<section class="product gallery" id="android-gallery" aria-label="See Code Canvas in action">
+  <div class="product-label"><span>Android app screenshots</span><span>ANDROID</span></div>
+  <div class="gallery-nav" data-gallery-nav aria-label="See Code Canvas in action"><a id="tab-preview" href="#view-preview">Preview</a><a id="tab-library" href="#view-library">Library</a><a id="tab-code" href="#view-code">Source</a><a id="tab-directory" href="#view-directory">Directory</a></div>
+  <div class="gallery-slides"><figure class="gallery-panel gallery-preview" id="view-preview" data-scene="preview">
+  <a class="screen" href="../media/android-gallery-preview.webp" aria-label="View full size: Preview"><img src="../media/android-gallery-preview.webp" alt="SVG preview of a pelican riding a bicycle at sunset" width="954" height="2048" fetchpriority="high" loading="eager" decoding="async"></a>
+  <figcaption><span><strong>Preview</strong> · Zoom in and inspect the SVG without leaving the app.</span><a href="../media/android-gallery-preview.webp">View full size</a></figcaption>
+</figure><figure class="gallery-panel gallery-library" id="view-library" data-scene="library">
+  <a class="screen" href="../media/android-gallery-library.webp" aria-label="View full size: Library"><img src="../media/android-gallery-library.webp" alt="Project grid with HTML and SVG thumbnails" width="955" height="2048" loading="lazy" decoding="async"></a>
+  <figcaption><span><strong>Library</strong> · Find a project by its thumbnail, filename, or code.</span><a href="../media/android-gallery-library.webp">View full size</a></figcaption>
+</figure><figure class="gallery-panel gallery-code" id="view-code" data-scene="code">
+  <a class="screen" href="../media/android-gallery-code.webp" aria-label="View full size: Source"><img src="../media/android-gallery-code.webp" alt="The source editor for the same pelican SVG" width="954" height="2048" loading="lazy" decoding="async"></a>
+  <figcaption><span><strong>Source</strong> · Switch back to source and edit the file you just previewed.</span><a href="../media/android-gallery-code.webp">View full size</a></figcaption>
+</figure><figure class="gallery-panel gallery-directory" id="view-directory" data-scene="directory">
+  <a class="screen" href="../media/android-gallery-directory.webp" aria-label="View full size: Directory"><img src="../media/android-gallery-directory.webp" alt="Project directory drawer with format filtering" width="959" height="2048" loading="lazy" decoding="async"></a>
+  <figcaption><span><strong>Directory</strong> · Filter by format and jump to another project.</span><a href="../media/android-gallery-directory.webp">View full size</a></figcaption>
+</figure></div>
+</section>
 
 </section>
 <section id="workflow" class="chapter" aria-labelledby="flow-title">
@@ -48,8 +59,7 @@
 <li><h3>See what changed</h3><p>Switch between source and preview. Zoom an SVG, read Markdown, or view HTML full screen.</p></li>
 <li><h3>Keep a copy</h3><p>Export your edits, or compare two saved text files locally without changing either one.</p></li>
 </ol>
-<details class="formats recording"><summary>Android recording: from preview to source</summary><p>About 3 seconds · The release APK running in an Android emulator, not a physical phone.</p><video controls playsinline preload="none" width="900" height="2000" poster="../media/android-v072-preview.webp" aria-label="Android recording: from preview to source"><source src="../media/android-v072-preview-to-code.mp4" type="video/mp4"></video></details>
-<p class="fine"><a href="../media/android-v072-library.webp">Open full-resolution Android library screenshot ↗</a></p>
+<details class="formats recording"><summary>Android recording: from preview to source</summary><p>About 3 seconds · The release APK running in an Android emulator, not a physical phone.</p><video controls playsinline preload="none" width="900" height="2000" aria-label="Android recording: from preview to source"><source src="../media/android-v072-preview-to-code.mp4" type="video/mp4"></video></details>
 </section>
 
 <section class="chapter proof" aria-labelledby="proof-title">

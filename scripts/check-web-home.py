@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlparse
 
+SCENES = {"preview": 954, "library": 955, "code": 954, "directory": 959}
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT/'web/site'
 release = json.loads((SITE/'release.json').read_text())
@@ -29,7 +31,7 @@ for lang, rel in [('zh','index.html'), ('en','en/index.html')]:
             if t == 'img':
                 assert 'alt' in a
                 self.imgs.append(a)
-            if t in ('a','link','img','video','source','track'):
+            if t in ('a','link','img','video','source','track','script'):
                 self.links += [a[k] for k in ('href','src','poster') if k in a]
     p = Page()
     f = SITE/rel
@@ -44,7 +46,13 @@ for lang, rel in [('zh','index.html'), ('en','en/index.html')]:
             resolved = (f.parent/q.path).resolve()
             if not resolved.exists(): assert (ROOT/'web'/resolved.relative_to(SITE)).exists(), url
         elif q.fragment: assert q.fragment in p.ids, url
-    assert any(i.get('width') == '900' and i.get('height') == '2000' for i in p.imgs)
+    images = {i['src'].rsplit('/', 1)[-1]: i for i in p.imgs}
+    assert set(f'view-{k}' for k in SCENES) <= p.ids
+    assert 'coral-brush.webp' in images
+    for key, width in SCENES.items():
+        name = f'android-gallery-{key}.webp'
+        assert name in images and images[name]['width'] == str(width) and images[name]['height'] == '2048'
+    assert html.index('android-gallery-preview.webp') < html.index('android-gallery-library.webp')
     readme = ROOT/('README.md' if lang=='zh' else 'README.en.md')
-    assert apk in readme.read_text() and '900' in readme.read_text()
+    assert apk in readme.read_text() and all(f'android-gallery-{key}.webp' in readme.read_text() for key in SCENES)
     print(rel, 'OK')
