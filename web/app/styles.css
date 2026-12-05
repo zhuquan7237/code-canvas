@@ -186,3 +186,8 @@ dialog::backdrop{background:var(--scrim)}
 #line-numbers{box-sizing:border-box;margin:0;height:clamp(210px,59svh,670px);overflow:hidden;scrollbar-width:none;font:1rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:right;padding:12px 7px 36px;color:var(--secondary);background:var(--subtle);border-inline-end:1px solid var(--line-soft);user-select:none}
 .editor-keys{display:flex;gap:.35rem .42rem;flex-wrap:wrap;margin-block:.35rem}
 .editor-keys .control{border-radius:9px;font-family:ui-monospace,monospace;min-width:40px;min-height:43px;padding-inline:.55rem}
+
+/* Live art shares the detail viewer's isolated renderer; only visible tiles run. */
+.live-thumb{position:absolute;inset:8px 8px auto;aspect-ratio:4/3;overflow:hidden;border-radius:10px;pointer-events:none;background:var(--subtle)}
+.live-thumb:not([data-live]){visibility:hidden}
+.live-thumb iframe{display:block;flex:none;width:640px;height:480px;max-width:none;border:0;transform-origin:top left;pointer-events:none;position:absolute;left:0;top:0;background:var(--surface)}
