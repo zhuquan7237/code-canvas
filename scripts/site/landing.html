@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12141d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="$description">
 <link rel="canonical" href="$canonical">
@@ -16,18 +17,19 @@ $metadata
 <a class="skip" href="#main">$skip</a>
 <header class="mast"><div class="wrap navrow">
 <a class="brand" href="./"><img src="$base/media/coral-brush.webp" alt="" width="38" height="38">$brand</a>
-<nav aria-label="$navigation"><a href="#workflow">$navflow</a><a href="$repo">GitHub</a><a href="$alternate" lang="$altlang" hreflang="$altlang">$swap</a></nav>
+<nav aria-label="$navigation"><a href="#android-demo" class="nav-demo">$navdemo</a><a href="#workflow">$navflow</a><a href="$repo">GitHub</a><a href="$alternate" lang="$altlang" hreflang="$altlang">$swap</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <section class="hero" aria-labelledby="headline">
 <div class="hero-copy"><p class="eyebrow">ANDROID <span aria-hidden="true">/</span> $badge</p>
 <h1 id="headline">$headline</h1>
 <p class="lede">$description</p>
-<div class="actions"><a class="btn primary" href="$apk">$download <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#workflow">$navflow <span aria-hidden="true">↘</span></a></div>
-<p class="fine"><a href="$release">v$version</a><span aria-hidden="true"> · </span>$compat</p>
+<div class="actions"><a class="btn primary" href="$apk">$download </a><a class="btn secondary" href="#android-demo">$navdemo</a></div>
+<p class="release-line"><a href="$release">v$version</a><span>$compat</span><span>MIT</span></p>
 </div>
 $stage
 </section>
+$demo
 $workflow
 $capabilities
 $browser
