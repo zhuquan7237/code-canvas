@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12141d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="把 AI 对话里的代码或手机里的文件带进来。先预览，再改动，最后导出。文件和草稿留在本机，无需登录。">
 <link rel="canonical" href="https://canvas.zhuquan.xyz/">
 <link rel="icon" href="./media/coral-brush-64.png" type="image/png" sizes="64x64">
-<link rel="stylesheet" href="./site.css?v=20261205c">
-<script src="./gallery.js?v=20261205c" defer></script>
+<link rel="stylesheet" href="./site.css?v=20261205d">
+<script src="./gallery.js?v=20261205d" defer></script>
+<script src="./motion.js?v=20261205d" defer></script>
 <title>代码画布 · Android</title>
 <link rel="alternate" hreflang="zh-CN" href="https://canvas.zhuquan.xyz/">
 <link rel="alternate" hreflang="en" href="https://canvas.zhuquan.xyz/en/">
@@ -22,15 +24,15 @@
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="mast"><div class="wrap navrow">
 <a class="brand" href="./"><img src="./media/coral-brush.webp" alt="" width="38" height="38">代码画布</a>
-<nav aria-label="主要导航"><a href="#workflow">看使用流程</a><a href="https://github.com/zhuquan7237/code-canvas">GitHub</a><a href="./en/" lang="en" hreflang="en">English</a></nav>
-</div></header>
+<nav aria-label="主要导航"><a href="#android-demo" class="nav-demo">看安卓演示</a><a href="#workflow">使用流程</a><a href="https://github.com/zhuquan7237/code-canvas">GitHub</a><a href="./en/" lang="en" hreflang="en">English</a></nav>
+</div><div class="reading-progress" aria-hidden="true"></div></header>
 <main id="main" class="wrap">
 <section class="hero" aria-labelledby="headline">
 <div class="hero-copy"><p class="eyebrow">ANDROID <span aria-hidden="true">/</span> 本地代码工作台</p>
 <h1 id="headline">代码有了，效果呢？</h1>
 <p class="lede">把 AI 对话里的代码或手机里的文件带进来。先预览，再改动，最后导出。文件和草稿留在本机，无需登录。</p>
-<div class="actions"><a class="btn primary" href="https://github.com/zhuquan7237/code-canvas/releases/download/v0.7.2/code-canvas-0.7.2.apk">下载安卓 APK <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#workflow">看使用流程 <span aria-hidden="true">↘</span></a></div>
-<p class="fine"><a href="https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2">v0.7.2</a><span aria-hidden="true"> · </span>Android 8.0 及以上</p>
+<div class="actions"><a class="btn primary" href="https://github.com/zhuquan7237/code-canvas/releases/download/v0.7.2/code-canvas-0.7.2.apk">下载安卓 APK </a><a class="btn secondary" href="#android-demo">看安卓演示</a></div>
+<p class="release-line"><a href="https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2">v0.7.2</a><span>Android 8.0 及以上</span><span>MIT</span></p>
 </div>
 <section class="product gallery" id="android-gallery" aria-label="代码画布，实际用起来">
   <div class="product-label"><span>安卓应用截图</span><span>ANDROID</span></div>
@@ -51,27 +53,44 @@
 </section>
 
 </section>
+<section class="chapter android-demo" id="android-demo" aria-labelledby="android-demo-title">
+<div class="demo-copy">
+<p class="eyebrow">操作演示 / ANDROID</p>
+<h2 id="android-demo-title">看一段代码<br>怎么变成作品。</h2>
+<p>从把文件带进代码画布，到在手机上看到效果、切回源码。视频用正式版 APK 录制，不是网页版模拟。</p>
+<ul class="demo-tags" aria-label="视频信息"><li>Android v0.7.2</li><li>中文旁白</li><li>中英字幕</li></ul>
+<p class="demo-source">录制环境：Android 模拟器。画面为真实应用操作。</p>
+</div>
+<figure class="demo-player">
+  <video controls playsinline preload="none" width="1280" height="720" poster="./media/android-walkthrough-poster.webp" aria-label="代码画布安卓版操作演示，中文配音">
+    <source src="./media/android-walkthrough-zh.mp4" type="video/mp4">
+    <track kind="captions" src="./media/android-walkthrough-zh.vtt" srclang="zh-CN" label="简体中文" default>
+    <track kind="subtitles" src="./media/android-walkthrough-translation-en.vtt" srclang="en" label="English">
+  </video>
+  <figcaption><span>代码画布 · 安卓操作演示</span><a href="./media/android-walkthrough-zh.mp4">打开视频文件</a></figcaption>
+</figure>
+</section>
+
 <section id="workflow" class="chapter" aria-labelledby="flow-title">
-<p class="eyebrow">02 / 从代码到作品</p>
-<h2 id="flow-title">不用先搭环境，<br>在手机上就能看效果。</h2>
+<p class="eyebrow">使用流程 / ANDROID</p>
+<h2 id="flow-title">从一段代码，到一份作品。</h2>
 <ol class="flow">
 <li><h3>带进来</h3><p>贴一段代码、只选 AI 回答里的一个代码块，或用系统分享导入文件。</p></li>
 <li><h3>看清楚</h3><p>切换代码和预览。可以缩放 SVG、看 Markdown，或全屏查看 HTML。</p></li>
 <li><h3>留一份</h3><p>改完导出副本。两份已保存的文本也能在本机只读比较。</p></li>
 </ol>
-<details class="formats recording"><summary>安卓实录：从预览切到源码</summary><p>约 3 秒 · 安卓模拟器中的正式 APK，不是手机真机录像。</p><video controls playsinline preload="none" width="900" height="2000" aria-label="安卓实录：从预览切到源码"><source src="./media/android-v072-preview-to-code.mp4" type="video/mp4"></video></details>
 </section>
 
 <section class="chapter proof" aria-labelledby="proof-title">
-<p class="eyebrow">03 / 保留原件</p><h2 id="proof-title">两份草稿，逐行比。</h2>
+<p class="eyebrow">文本对比</p><h2 id="proof-title">两份草稿，逐行比。</h2>
 <div class="proof-grid"><div><p>从作品菜单打开对比。新增、删除与末尾换行都有标记；两个源文件不改动。它不是 Git，也不会运行代码。</p>
-<p class="fine"><a href="https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2">查看本版对比功能说明 ↗</a></p></div>
+<p class="fine"><a href="https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2">查看本版对比功能说明</a></p></div>
 <div class="sample" aria-label="文字对比示例"><p>修改示例 <span>card.svg</span></p><code><span class="removed">− &lt;circle fill="tomato" /&gt;</span><span class="added">+ &lt;circle fill="seagreen" /&gt;</span></code></div></div>
 <details class="formats"><summary>查看支持的文件类型</summary><p>HTML、SVG、Markdown、Mermaid、JSON、JSONL、CSV、TSV、XML、YAML、代码与纯文本、常见图片和 PDF；Jupyter Notebook 可离线只读查看，不运行其中的代码。各格式的编辑、预览与导出能力不完全相同。</p></details>
 </section>
 
 <section class="chapter browser" id="demo" aria-labelledby="browser-title">
-<div><p class="eyebrow">04 / 网页版</p><h2 id="browser-title">手边没有安卓？</h2><p>直接在浏览器里预览和编辑 HTML、SVG。草稿保存在当前浏览器，不和安卓同步。</p><a class="btn secondary" href="./app/?lang=zh">打开网页版 <span aria-hidden="true">↗</span></a></div>
+<div><p class="eyebrow">网页版</p><h2 id="browser-title">手边没有安卓？</h2><p>直接在浏览器里预览和编辑 HTML、SVG。草稿保存在当前浏览器，不和安卓同步。</p><a class="btn secondary" href="./app/?lang=zh">打开网页版</a></div>
 <details class="formats"><summary>观看网页版操作视频</summary><video controls playsinline preload="none" poster="./media/poster-zh.webp" aria-label="代码画布网页版操作视频"><source src="./media/demo-zh.mp4" type="video/mp4"><track kind="captions" src="./media/demo-zh.vtt" srclang="zh-CN" label="中英字幕"></video><p>视频展示的是浏览器版本，不是安卓实机录屏。</p></details>
 </section>
 

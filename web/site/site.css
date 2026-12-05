@@ -86,3 +86,28 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
 @media(max-width:720px){.hero,.android-demo,.proof-grid,.browser{grid-template-columns:minmax(0,1fr)}.hero{padding-top:2.5rem}.hero::before{background:radial-gradient(ellipse at 55% 70%,#3e2c43 0,transparent 63%)}h1{max-width:13ch}.screen{width:min(72%,277px)}.chapter h2 br{display:none}.android-demo{gap:1.15rem}.demo-copy>p:not(.eyebrow){max-width:55ch}}
 @media(max-width:560px){.navrow{min-height:62px;gap:.5rem}.mast nav a[href="#workflow"]{display:none}.nav-demo{max-width:9.5ch;line-height:1.15}.brand{gap:.4rem}.brand img{width:31px}.flow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:365px){.wrap{width:calc(100% - 1.5rem)}.mast nav{gap:.55rem}.mast nav a[href*="github"]{display:none}.actions>.btn{width:100%}.gallery-panel{padding-inline:.4rem}.gallery .screen{width:min(80%,277px)}}
+
+/* Motion should explain where content came from, not delay interaction. */
+.reading-progress{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .btn{transition:background-color .19s ease,border-color .19s ease,transform .24s var(--ease),box-shadow .24s var(--ease)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 21px -12px #000}
+  .btn:active{transform:translateY(0)}
+  .gallery-nav a{transition:background-color .19s ease,color .19s ease}
+  .hero-copy{animation:hero-in .58s var(--ease) both}
+  .gallery{animation:hero-in .69s var(--ease) both}
+  .gallery-nav[role=tablist]+.gallery-slides .gallery-panel:not([hidden]) .screen{animation:switch-screen .34s var(--ease) both}
+  .gallery-nav[role=tablist]+.gallery-slides .gallery-panel:not([hidden]) figcaption{animation:switch-screen .29s var(--ease) both}
+  .in-view{animation:chapter-in .48s var(--ease) both}
+  .flow li:nth-child(2).in-view{animation-delay:.06s}
+  .flow li:nth-child(3).in-view{animation-delay:.12s}
+  .formats[open]>:not(summary){animation:switch-screen .26s var(--ease) both}
+  @supports(animation-timeline:scroll()){
+    .reading-progress{display:block;pointer-events:none;position:absolute;inset:auto 0 -1px;height:2px;background:linear-gradient(90deg,#d47195,#ffc4a9);transform-origin:left;animation:page-progress linear both;animation-timeline:scroll(root block)}
+  }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes hero-in{from{opacity:.38;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes switch-screen{from{opacity:.42;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes chapter-in{from{opacity:.66;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes page-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
