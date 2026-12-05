@@ -139,3 +139,9 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
   .gallery-nav a[aria-selected=true]{background:transparent}
   @media(prefers-reduced-motion:no-preference){.gallery-nav[role=tablist]::before{transition:translate .32s var(--ease)}}
 }
+
+/* Crossfade the translated page when supported; other browsers navigate normally. */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease-out}
+}
