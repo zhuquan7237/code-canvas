@@ -128,3 +128,14 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
   .gallery{animation-duration:.55s}
   @keyframes hero-in{from{opacity:.73;transform:translateY(9px)}to{opacity:1;transform:none}}
 }
+
+/* One moving indicator makes the relationship between the four views explicit. */
+@supports selector(:has(*)){
+  .gallery-nav[role=tablist]{position:relative;isolation:isolate;--current:0}
+  .gallery-nav[role=tablist]::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:.24rem auto .24rem .24rem;width:calc((100% - 1.17rem) / 4);background:var(--peach);border-radius:8px;translate:calc(var(--current) * (100% + .23rem)) 0}
+  .gallery-nav:has(#tab-library[aria-selected=true]){--current:1}
+  .gallery-nav:has(#tab-code[aria-selected=true]){--current:2}
+  .gallery-nav:has(#tab-directory[aria-selected=true]){--current:3}
+  .gallery-nav a[aria-selected=true]{background:transparent}
+  @media(prefers-reduced-motion:no-preference){.gallery-nav[role=tablist]::before{transition:translate .32s var(--ease)}}
+}
