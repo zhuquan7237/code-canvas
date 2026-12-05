@@ -145,3 +145,9 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
   @view-transition{navigation:auto}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease-out}
 }
+
+/* With no script, the same tabs still open panels using ordinary section links. */
+@supports selector(:has(*)){
+  .gallery-nav:not([role=tablist])+.gallery-slides:not(:has(.gallery-panel:target))>.gallery-panel:not(#view-preview),
+  .gallery-nav:not([role=tablist])+.gallery-slides:has(.gallery-panel:target)>.gallery-panel:not(:target){display:none}
+}
