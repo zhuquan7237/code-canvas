@@ -1,4 +1,5 @@
 """Verify coherent release links and complete, self-contained bilingual landing pages."""
+import argparse
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -6,6 +7,10 @@ import re
 from urllib.parse import urlparse
 
 SCENES = {"preview": 954, "library": 955, "code": 954, "directory": 959}
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--layout-only', action='store_true', help='Permit only final video assets to be absent during design review')
+options = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT/'web/site'
@@ -37,9 +42,14 @@ for lang, rel in [('zh','index.html'), ('en','en/index.html')]:
     f = SITE/rel
     html = f.read_text()
     p.feed(html)
-    assert p.h1 == 1 and apk in p.links and 'workflow' in p.ids
+    assert p.h1 == 1 and apk in p.links and {'workflow','android-gallery','android-demo','demo'} <= p.ids
+    assert ' autoplay' not in html
+    assert f'android-walkthrough-{lang}.mp4' in html and f'android-walkthrough-{lang}.vtt' in html
+    assert ('android-walkthrough-translation-en.vtt' in html) == (lang == 'zh')
     assert 'support.apple.com' not in html and 'SwiftUI' not in html
     for url in p.links:
+        if options.layout_only and '/media/android-walkthrough-' in url:
+            continue
         q = urlparse(url)
         if q.netloc: continue
         if q.path:
@@ -56,3 +66,12 @@ for lang, rel in [('zh','index.html'), ('en','en/index.html')]:
     readme = ROOT/('README.md' if lang=='zh' else 'README.en.md')
     assert apk in readme.read_text() and all(f'android-gallery-{key}.webp' in readme.read_text() for key in SCENES)
     print(rel, 'OK')
+
+if not options.layout_only:
+    for lang in ('zh','en','translation-en'):
+        track = SITE / f'media/android-walkthrough-{lang}.vtt'
+        assert track.read_text(encoding='utf-8-sig').startswith('WEBVTT'), track
+    for lang in ('zh','en'):
+        movie = SITE / f'media/android-walkthrough-{lang}.mp4'
+        assert 100_000 < movie.stat().st_size < 25 * 2**20, movie
+        with movie.open('rb') as f: assert b'ftyp' in f.read(32), movie
