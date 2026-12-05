@@ -2,32 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Preview, edit, compare, and export code and files locally with Code Canvas for Android.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Paste a snippet from an AI chat or bring in a file from your phone. Preview it, make a change, and export a copy. Your work stays on your device, with no account required.">
 <link rel="canonical" href="https://canvas.zhuquan.xyz/en/">
-<title>Code Canvas for Android</title><link rel="icon" href="../app/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css">
+<link rel="icon" href="../app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=20261205b">
+<title>Code Canvas for Android</title>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="head"><div class="shell"><a class="logo" href="./"><span aria-hidden="true">&lt;/&gt;</span>Code Canvas</a>
-<nav><a href="#demo">Watch the web demo</a><a href="https://github.com/zhuquan7237/code-canvas">GitHub</a><a href="../" lang="zh-CN">中文</a></nav></div></header>
-<main id="main" class="shell">
-<section class="hero">
-<div><span class="eyebrow">NATIVE ANDROID APP</span><h1>Give your code a canvas.</h1><p>Paste code from an AI chat or open a local file. See the result, make an edit, and export a copy. No account needed.</p>
-<div class="actions"><a class="button primary" href="https://github.com/zhuquan7237/code-canvas/releases/latest">Download Android APK</a><a class="button" href="../app/?lang=en">Try the web app</a></div>
-<p class="small">Android 8.0+ · v0.7.2 · No sign-in</p></div>
-<figure class="feature-img android-shots" aria-label="Android interface">
-<div class="android-grid"><div><div class="frame"><img src="../media/android-library.webp" width="450" height="1000" alt="Library" fetchpriority="high"></div><span>Library</span></div><div><div class="frame"><img src="../media/android-preview.webp" width="450" height="1000" alt="HTML preview"></div><span>HTML preview</span></div></div>
-<figcaption>Screenshots from the Android emulator; not a physical-device recording.</figcaption></figure>
+<header class="mast"><div class="wrap navrow">
+<a class="brand" href="./"><img src="../app/icon.svg" alt="" width="30" height="30">Code Canvas</a>
+<nav aria-label="Main navigation"><a href="#workflow">See how it works</a><a href="https://github.com/zhuquan7237/code-canvas">GitHub</a><a href="../" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="headline">
+<div class="hero-copy"><p class="eyebrow">ANDROID <span aria-hidden="true">/</span> LOCAL-FIRST CODE WORKSPACE</p>
+<h1 id="headline">See what your code makes.</h1>
+<p class="lede">Paste a snippet from an AI chat or bring in a file from your phone. Preview it, make a change, and export a copy. Your work stays on your device, with no account required.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/zhuquan7237/code-canvas/releases/download/v0.7.2/code-canvas-0.7.2.apk">Download Android APK <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#workflow">See how it works <span aria-hidden="true">↘</span></a></div>
+<p class="fine"><a href="https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2">v0.7.2</a><span aria-hidden="true"> · </span>Android 8.0 or later</p>
+</div>
+
 </section>
-<section class="band" aria-labelledby="start"><h2 id="start">From snippet to file</h2><div class="trio"><article class="card"><span class=count>01</span><h3>Import on your phone</h3><p>Paste from your clipboard or share a file directly from another Android app.</p></article><article class="card"><span class=count>02</span><h3>Preview and edit</h3><p>Render HTML, SVG, Markdown, and Mermaid. Zoom in on the preview or switch to the source to make changes.</p></article><article class="card"><span class=count>03</span><h3>Compare and export</h3><p>Compare two saved text files locally, or share and export a separate copy.</p></article></div><p class="small note">Android also opens JSON, YAML, CSV, images and PDF, and provides read-only notebook previews. Features vary by format.</p></section>
-<section class="band" aria-labelledby="install"><h2 id="install">Install or try it</h2><div class="trio install-grid"><article class="card"><h3>Android APK</h3><p>Download it from GitHub Releases and open the file on your Android device.</p></article><article class="card"><h3>Browser edition</h3><p>Use a smaller HTML/SVG workspace without installing the APK. Drafts stay in this browser.</p></article></div></section>
-<section class="band" id="demo"><h2>Web app walkthrough</h2><p class="kicker">This video shows the browser edition, not the Android app. English narration with English captions.</p>
-<div class="walk"><div><video controls playsinline preload="none" poster="../media/poster-en.webp" aria-label="Code Canvas web app walkthrough">
-<source src="../media/demo-en.mp4" type="video/mp4"><track kind="captions" src="../media/demo-en.vtt" srclang="en" label="Captions">
-</video><p class="small"><a href="../media/demo-en.mp4" download>Download MP4</a> · <a href="../media/demo-en.vtt">Captions</a></p></div>
-<img class="mobile" src="../media/mobile-en.webp" loading="lazy" alt="Code Canvas web app walkthrough"></div></section>
+
+
+
 </main>
-<footer class="foot"><div class="shell"><span>Code Canvas</span><nav><a href="https://github.com/zhuquan7237/code-canvas">View source</a><a href="https://github.com/zhuquan7237/code-canvas/blob/main/README.en.md">Project README</a><a href="https://github.com/zhuquan7237/code-canvas/releases">Releases</a><a href="../">中文</a></nav></div></footer>
-</body></html>
+<footer class="foot wrap"><p><strong>Code Canvas</strong><span>Local-first · Open source</span></p><nav aria-label="Resources"><a href="https://github.com/zhuquan7237/code-canvas">GitHub</a><a href="https://github.com/zhuquan7237/code-canvas/releases/tag/v0.7.2">Release notes</a><a href="../" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav></footer>
+</body>
+</html>

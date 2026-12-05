@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="$description">
+<link rel="canonical" href="$canonical">
+<link rel="icon" href="$base/app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="$base/site.css?v=$revision">
+<title>$title</title>
+$metadata
+</head>
+<body>
+<a class="skip" href="#main">$skip</a>
+<header class="mast"><div class="wrap navrow">
+<a class="brand" href="./"><img src="$base/app/icon.svg" alt="" width="30" height="30">$brand</a>
+<nav aria-label="$navigation"><a href="#workflow">$navflow</a><a href="$repo">GitHub</a><a href="$alternate" lang="$altlang" hreflang="$altlang">$swap</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="headline">
+<div class="hero-copy"><p class="eyebrow">ANDROID <span aria-hidden="true">/</span> $badge</p>
+<h1 id="headline">$headline</h1>
+<p class="lede">$description</p>
+<div class="actions"><a class="btn primary" href="$apk">$download <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#workflow">$navflow <span aria-hidden="true">↘</span></a></div>
+<p class="fine"><a href="$release">v$version</a><span aria-hidden="true"> · </span>$compat</p>
+</div>
+$stage
+</section>
+$workflow
+$capabilities
+$browser
+</main>
+<footer class="foot wrap"><p><strong>$brand</strong><span>$footer</span></p><nav aria-label="$resources"><a href="$repo">GitHub</a><a href="$release">$releases</a><a href="$alternate" lang="$altlang" hreflang="$altlang">$swap</a></nav></footer>
+</body>
+</html>
