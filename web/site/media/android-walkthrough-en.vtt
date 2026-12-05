@@ -1,26 +1,40 @@
 WEBVTT
 
 1
-00:00:00.600 --> 00:00:04.861 line:77% position:6% size:49% align:start
-Got a snippet you want to see on your phone? This is Code Canvas for Android.
+00:00:00.600 --> 00:00:04.861 line:-2 position:50%,center size:90% align:center
+Got a snippet you want to see on
+your phone? This is Code Canvas for
+Android.
 
 2
-00:00:07.400 --> 00:00:14.028 line:77% position:6% size:49% align:start
-Let’s import a local SVG. The preview turns the source into Blue Hour, an illustration of a planet in orbit.
+00:00:07.400 --> 00:00:14.028 line:-2 position:50%,center size:90% align:center
+Let’s import a local SVG. The
+preview turns the source into Blue
+Hour, an illustration of a planet in
+orbit.
 
 3
-00:00:16.350 --> 00:00:21.749 line:77% position:6% size:49% align:start
-Fit to Window brings the whole image into view. Switch to full screen to focus on the artwork.
+00:00:16.350 --> 00:00:21.749 line:-2 position:50%,center size:90% align:center
+Fit to Window brings the whole image
+into view. Switch to full screen to
+focus on the artwork.
 
 4
-00:00:25.350 --> 00:00:29.473 line:77% position:6% size:49% align:start
-Switch to Code to inspect the source file, then tap Preview to see the image again.
+00:00:25.350 --> 00:00:29.473 line:-2 position:50%,center size:90% align:center
+Switch to Code to inspect the source
+file, then tap Preview to see the
+image again.
 
 5
-00:00:34.350 --> 00:00:41.157 line:77% position:6% size:49% align:start
-Now open a local HTML file. The orbit is moving right in the preview, powered by CSS, not a video.
+00:00:34.350 --> 00:00:41.157 line:-2 position:50%,center size:90% align:center
+Now open a local HTML file. The
+orbit is moving right in the
+preview, powered by CSS, not a
+video.
 
 6
-00:00:44.350 --> 00:00:48.864 line:77% position:6% size:49% align:start
-Back in the library, the files are there to reopen, preview, or edit whenever you need them.
+00:00:44.350 --> 00:00:48.864 line:-2 position:50%,center size:90% align:center
+Back in the library, the files are
+there to reopen, preview, or edit
+whenever you need them.
 

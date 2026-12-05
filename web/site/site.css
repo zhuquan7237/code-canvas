@@ -13,7 +13,6 @@ h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
 .mast{position:sticky;top:0;z-index:5;background:#12141df5;border-bottom:1px solid #393347}
 .navrow{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .brand{display:inline-flex;gap:.65rem;align-items:center;text-decoration:none;font-weight:760;white-space:nowrap}
-.brand img{border-radius:11px}
 nav{display:flex;align-items:center;gap:clamp(.65rem,2.5vw,1.75rem);flex-wrap:wrap}
 nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--sub);font-size:.88rem;text-decoration:none}
 nav a:hover{color:var(--peach-hi)}
@@ -155,6 +154,6 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
 .browser-note{align-self:center;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .browser-note a{display:inline-block;color:var(--peach-hi);margin-top:.5rem}
 
-.live-screen{width:min(100%,320px);aspect-ratio:390 / 690;border-radius:14px;overflow:hidden;background:#f6ead7}.live-screen iframe{display:block;width:100%;height:100%;border:0}
+.live-screen{width:100%;aspect-ratio:4 / 3;border-radius:14px;overflow:hidden;background:#f6ead7}.live-screen iframe{display:block;width:100%;height:100%;border:0}
 
 .live-screen[hidden],.live-screen iframe[hidden]{display:none}.live-toggle{font:inherit;font-size:.85rem;color:var(--peach-hi);background:#262332;border:1px solid #605366;border-radius:10px;min-height:44px;padding:.4rem .8rem;cursor:pointer}

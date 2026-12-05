@@ -1,8 +1,5 @@
 """Generate Android-first Chinese and English landing pages from one template."""
-import base64
-import hashlib
 import json
-import re
 from pathlib import Path
 from string import Template
 
@@ -24,17 +21,4 @@ for lang, t in texts.items():
         path = ROOT/f'scripts/site/{key}-{lang}.html'
         parts[key] = Template(path.read_text()).substitute(base=base,repo=repo,version=version,apk=apk,canonical=r['canonical']) if path.exists() else ''
     path = SITE/('en/index.html' if lang=='en' else 'index.html')
-    path.write_text(template.substitute(**t, **parts, base=base, repo=repo, version=version, apk=apk, release=release, revision='20261205-live1', alternate='../' if lang=='en' else './en/', canonical=r['canonical']+('en/' if lang=='en' else '')),encoding='utf-8')
-
-# Publish only this reviewed repository demo, never scripts from imported files.
-# Its inline script is pinned in a deny-by-default frame policy.
-demo = (ROOT/'docs/samples/pelican-ride.html').read_text(encoding='utf-8')
-script, = re.findall(r'<script>(.*?)</script>', demo, re.S)
-digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
-policy = f"default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"
-demo_css = """
-#diary{left:10px;top:10px;max-width:39%}#meters{right:10px;top:10px;gap:5px}
-.card{padding:6px 8px}.k,.u{font-size:9px}.v{font-size:16px}.bar{gap:5px;bottom:10px;flex-wrap:wrap;padding:0 6px}button{padding:9px 6px;font-size:11px;min-height:38px}button:focus-visible{outline:3px solid #172334}
-@media(prefers-reduced-motion:reduce){.cloud,.wheel,.wing{animation:none!important}}"""
-demo = demo.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{policy}">', 1).replace('</style>',demo_css+'</style>',1)
-(SITE/'media/pelican-live.html').write_text(demo, encoding='utf-8')
+    path.write_text(template.substitute(**t, **parts, base=base, repo=repo, version=version, apk=apk, release=release, revision='20261206-coast1', alternate='../' if lang=='en' else './en/', canonical=r['canonical']+('en/' if lang=='en' else '')),encoding='utf-8')

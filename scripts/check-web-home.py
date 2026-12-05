@@ -58,7 +58,7 @@ for lang, rel in [('zh','index.html'), ('en','en/index.html')]:
         elif q.fragment: assert q.fragment in p.ids, url
     images = {i['src'].rsplit('/', 1)[-1]: i for i in p.imgs}
     assert set(f'view-{k}' for k in SCENES) <= p.ids
-    assert 'coral-brush.webp' in images
+    assert 'coral-brush-foreground.png' in images
     for key, width in SCENES.items():
         name = f'android-gallery-{key}.webp'
         assert name in images and images[name]['width'] == str(width) and images[name]['height'] == '2048'

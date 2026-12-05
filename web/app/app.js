@@ -139,12 +139,9 @@ const LOCAL_FRAGMENT = /^#[^\s"'<>]*$/;
 const INLINE_MEDIA = /^data:(?:image\/(?:png|jpe?g|gif|webp|avif|bmp|x-icon)|audio\/(?:ogg|wav|mp3|mpeg|webm)|video\/(?:mp4|webm|ogg));base64,[a-z0-9+/=\s]+$/i;
 const SAFE_ANIMATION = /^(?:[dxy]|opacity|stroke(?:-width|-dashoffset|-dasharray|-opacity)?|fill(?:-opacity)?|(?:cx|cy|r|rx|ry|fr)|(?:x|y)[12]|width|height|viewbox|offset|stop-color|stop-opacity|flood-(?:color|opacity)|transform|gradienttransform|patterntransform|points|rotate|visibility|display|stddeviation|basefrequency|values|scale)$/i;
 const VISUAL_ANIMATION = /<(?:animate(?:transform|motion|color)?|set|video)\b|@(?:-webkit-)?keyframes\b|(?:^|[;{\s])(?:-webkit-)?animation(?:-name)?\s*:/i;
-const SCRIPT_MARKERS = /<script(?:\s|>)|\son[a-z]+\s*=/i;
+const SCRIPT_MARKERS = /<(?:[\w.-]+:)?script\b|\son[a-z]+\s*=/i;
 const PAGE_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; media-src data:; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; script-src 'none'";
-function isolatedTree(source) {
-  // Template content is inert while parsing; user markup is never attached to the app DOM.
-  const template = document.createElement('template');
-  template.innerHTML = source;
+function scrubVisualTree(template) {
   for (const node of template.content.querySelectorAll('*')) {
     const tag = node.localName.toLowerCase();
     if (BLOCK.has(tag) || (['animate','set','animatetransform','animatecolor'].includes(tag) && !SAFE_ANIMATION.test(node.getAttribute('attributeName') || ''))) {
@@ -168,14 +165,58 @@ function isolatedTree(source) {
   }
   return template;
 }
+function isolatedTree(source) {
+  // Template content is inert while parsing; user markup is never attached to the app DOM.
+  const template = document.createElement('template');
+  template.innerHTML = source;
+  return scrubVisualTree(template);
+}
+const NAMESPACED_SVG = /^<(?:[A-Za-z_][\w.-]*:)?svg(?=[\s/>])/;
+function svgTree(source) {
+ const html=isolatedTree(source);
+ const root=html.content.querySelector('svg');
+ if(root?.namespaceURI===SVG_NS) {
+  html.content.replaceChildren(root);
+  return {template:html,root};
+ }
+ // Inline HTML understands only unprefixed <svg>. A valid SVG XML document can
+ // instead use a namespace prefix on its root and children. Normalize just
+ // that case, copying no DTD, processing instructions or foreign elements.
+ const start=source.trimStart().replace(/^(?:(?:<\?[^>]*\?>|<!--[\s\S]*?-->)\s*)*/, '');
+ const template=document.createElement('template');
+ if(!NAMESPACED_SVG.test(start)||/<!DOCTYPE|<!ENTITY/i.test(source))return {template,root:null};
+ const parsed=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;
+ if(parsed.localName!=='svg'||parsed.namespaceURI!==SVG_NS)return {template,root:null};
+ // Create inside the template’s inert document, never in the app document.
+ // Use an explicit stack so a nested SVG cannot overflow the JS call stack.
+ function cloneElement(node) {
+  const clone=template.content.ownerDocument.createElementNS(SVG_NS,node.localName);
+  for(const a of node.attributes) {
+   if(!a.namespaceURI)clone.setAttribute(a.localName,a.value);
+   else if(a.namespaceURI==='http://www.w3.org/1999/xlink'||a.namespaceURI==='http://www.w3.org/XML/1998/namespace')clone.setAttributeNS(a.namespaceURI,a.name,a.value);
+  }
+  return clone;
+ }
+ const svg=cloneElement(parsed), stack=[[parsed,svg]];
+ template.content.append(svg);
+ while(stack.length){
+  const [from,to]=stack.pop();
+  for(const child of from.childNodes){
+   if(child.nodeType===1&&child.namespaceURI===SVG_NS){
+    const item=cloneElement(child);to.append(item);stack.push([child,item]);
+   }else if(child.nodeType===3||child.nodeType===4)to.append(child.nodeValue);
+  }
+ }
+ scrubVisualTree(template);
+ return {template,root:svg};
+}
 const SVG_SHELL='html,body{margin:0;width:100%;height:100%;overflow:hidden}body>svg:first-of-type{display:block;width:100%!important;height:100%!important}';
 const HTML_SHELL='html{min-height:100%;color-scheme:light dark}body{margin:0;overflow-wrap:anywhere}img,video,Svg{max-width:100%}svg{height:auto}pre{max-width:100%;overflow:auto}';
 function prepareSvg(source){
- const template=isolatedTree(source);
- const root=template.content.querySelector('svg');
+ const {template,root}=svgTree(source);
  if(!root)return {template,root:null,bounds:null};
  const frame=declaredFrame(root);
- if(!root.hasAttribute('viewBox'))root.setAttribute('viewBox',frame.join(' '));
+ root.setAttribute('viewBox',frame.join(' '));
  root.setAttribute('xmlns',SVG_NS);
  return {template,root,frame,bounds:contentFrame(root,frame)};
 }
@@ -200,8 +241,10 @@ function renderPreview(force=false){
   prepared={source,...prepareSvg(source)};
   if(!prepared.bounds){baseFit='window';if(fit==='content')fit='window';}
  }
- const visual=['html','svg'].includes(format)&&source.trim();
- const structured=Boolean(doc&&(doc.binary||(!visual&&source.trim()&&!['text','code'].includes(format))));
+ if(format==='svg'&&source.trim()&&prepared?.source!==source)prepared={source,...prepareSvg(source)};
+ const unrenderableSvg=format==='svg'&&source.trim()&&!prepared?.root;
+ const visual=(format==='html'||format==='svg'&&!unrenderableSvg)&&source.trim();
+ const structured=Boolean(doc&&(doc.binary||(!unrenderableSvg&&!visual&&source.trim()&&!['text','code'].includes(format))));
  const key=(doc?.id||'')+'\0'+format+'\0'+source+'\0'+(format==='svg'?baseFit:'window')+'\0'+lang;
  if(force||key!==renderedKey){
   renderedKey=key;
@@ -231,11 +274,11 @@ function renderPreview(force=false){
     const result=F.render({kind:format,source,name:doc.name,lang,document,onJump:line=>{if(!isReadOnly(doc)){selectTab('code',true);goToLine(line);}}});
     if(result?.element)structuredRoot.append(result.element);
    }else structuredRoot.textContent=source;
-  }else $('plain-preview').textContent=source||t('blank');
+  }else $('plain-preview').textContent=unrenderableSvg?t('unrenderableSvg'):(source||t('blank'));
  }
  $('preview-wrap').dataset.format=format;
  $('preview-description').textContent=doc?tag(format):'';
- $('preview-security').textContent=t(visual?(SCRIPT_MARKERS.test(source)?'scriptMotionNote':'sandbox'):structured?'previewOnly':'textPreview');
+ $('preview-security').textContent=t(visual?(SCRIPT_MARKERS.test(source)?(format==='svg'?'svgScriptNote':'scriptMotionNote'):'sandbox'):structured?'previewOnly':'textPreview');
  $('fit-content').hidden=format!=='svg'||!visual;
  updateViewportLabels();
 }
@@ -250,6 +293,8 @@ function updateViewportLabels(){
 }
 function paintViewport(recenter=false){
  const view=$('preview-wrap'), spacer=$('preview-spacer'), content=$('preview-content');
+ // Keep SVG controls clickable at fit; the outer viewport receives drag when zoomed.
+ view.dataset.pan=String(zoom>1);
  const w=view.clientWidth,h=view.clientHeight;
  if(!w||!h)return;
  const x=(view.scrollLeft+w/2)/Math.max(w,view.scrollWidth), y=(view.scrollTop+h/2)/Math.max(h,view.scrollHeight);
@@ -343,8 +388,16 @@ function formatBytes(value){
  const bytes=typeof value==='number'?value:new TextEncoder().encode(value||'').length;
  return bytes<1024?bytes+' B':(bytes/1024).toLocaleString(lang,{maximumFractionDigits:1})+' KB';
 }
-Object.assign(strings.zh,{scriptMotionNote:'样式动画可播放；此文件里的 JavaScript 未运行，脚本驱动的动画或按钮仍需安卓版。'});
-Object.assign(strings.en,{scriptMotionNote:'Style animations can play. This file’s JavaScript is blocked; use Android for script-driven motion or controls.'});
+Object.assign(strings.zh,{
+ scriptMotionNote:'样式动画可播放；此文件里的 JavaScript 未运行，脚本驱动的动画或按钮仍需安卓版。',
+ svgScriptNote:'此 SVG 包含脚本。网页只绘制图形并播放 CSS 和 SVG 原生动画，不执行文件里的 JavaScript；由脚本驱动的按钮、拖动和声音不会响应。原文件未改动。',
+ unrenderableSvg:'没有找到可绘制的 SVG 根元素。可以切到「代码」检查源文件；原文件仍可导出。'
+});
+Object.assign(strings.en,{
+ scriptMotionNote:'Style animations can play. This file’s JavaScript is blocked; use Android for script-driven motion or controls.',
+ svgScriptNote:'This SVG contains scripts. Web preview renders the artwork and plays CSS and native SVG animations, but JavaScript-driven buttons, dragging and sound are inactive. The original file is unchanged.',
+ unrenderableSvg:'No renderable SVG root was found. Check the source in the Code tab; the original file is still exportable.'
+});
 const thumbCache=new Map();
 const thumbMotionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
 const liveThumbs=new Map(), seenThumbs=new Set();
@@ -367,11 +420,11 @@ function syncLiveThumbs(){
  for(const [target,doc] of liveThumbs){
   if(!visible.has(target)){stopLiveThumb(target);continue;}
   if(target.firstElementChild)continue;
-  const template=isolatedTree(doc.source);
+  const isSvg=doc.format==='svg';
+  const {template,root}=isSvg?svgTree(doc.source):{template:isolatedTree(doc.source)};
   if(!VISUAL_ANIMATION.test(template.innerHTML)){thumbObserver?.unobserve(target);seenThumbs.delete(target);liveThumbs.delete(target);target.remove();continue;}
-  if(doc.format==='svg'){
-   const root=template.content.querySelector('svg');if(!root)continue;
-   if(!root.hasAttribute('viewBox'))root.setAttribute('viewBox',declaredFrame(root).join(' '));
+  if(root){
+   root.setAttribute('viewBox',declaredFrame(root).join(' '));
    root.setAttribute('xmlns',SVG_NS);
   }
   const iframe=document.createElement('iframe');
@@ -406,10 +459,10 @@ function thumbFor(doc){
  const previous=thumbCache.get(doc.id);
  if(previous?.source===doc.source)return previous.url;
  if(previous)URL.revokeObjectURL(previous.url);
- const svg=isolatedTree(doc.source).content.querySelector('svg');
+ const {root:svg}=svgTree(doc.source);
  if(!svg)return null;
- svg.setAttribute('xmlns',SVG_NS);
- const url=URL.createObjectURL(new Blob([svg.outerHTML],{type:'image/svg+xml'}));
+ svg.setAttribute('viewBox',declaredFrame(svg).join(' '));
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
  thumbCache.set(doc.id,{source:doc.source,url});
  return url;
 }
@@ -686,7 +739,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){
   const timeout=setTimeout(()=>port.port1.close(),3500);
   port.port1.onmessage=event=>{
    clearTimeout(timeout);port.port1.close();
-   offlineReady=event.data==='20261205-motion1';updateConnection();
+   offlineReady=event.data==='20261205-svg2';updateConnection();
   };
   worker.postMessage({type:'code-canvas-revision'},[port.port2]);
  };

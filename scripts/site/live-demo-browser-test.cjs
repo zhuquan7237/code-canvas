@@ -6,7 +6,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.CC_PLAYWRIGHT || 'playwright');
 const pkg = process.env.CC_CHROMIUM_PACKAGE ? require(process.env.CC_CHROMIUM_PACKAGE) : null;
 const root = path.resolve(__dirname, '../../web/site');
-const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.webp':'image/webp' };
+const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript', '.webp':'image/webp', '.svg':'image/svg+xml' };
 (async () => {
   const server = http.createServer((req,res) => {
     const pathname = new URL(req.url,'http://localhost').pathname;
@@ -28,21 +28,19 @@ const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'te
       const element = page.locator('#live-frame');
       const frame = page.frameLocator('#live-frame');
       await element.scrollIntoViewIfNeeded();
-      const wheel = frame.locator('.wheel').first();
+      const wheel = frame.locator('.rotor').first();
       await wheel.waitFor();
       const before = await wheel.evaluate(el=>getComputedStyle(el).transform);
       await page.waitForTimeout(280);
       assert.notEqual(await wheel.evaluate(el=>getComputedStyle(el).transform), before);
-      await frame.locator('#go').click();
-      assert.equal(await frame.locator('#go').innerText(),'加速中');
-      assert.equal(await frame.locator('#note').innerText(),'踏板已踩下');
-      await frame.locator('#bell').click();
-      assert.equal(await frame.locator('#note').innerText(),'车铃：叮铃');
-      const t = await frame.locator('#trip').innerText();
-      await page.waitForTimeout(450);
-      assert.notEqual(await frame.locator('#trip').innerText(), t);
+      assert.equal(await element.getAttribute('sandbox'),'');
+      assert.equal(await frame.locator('script').count(),0);
+      assert.ok(await page.locator('#view-live a[download]').isVisible());
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1));
-      assert.ok(await frame.locator('.bar').evaluate(el=>[...el.children].every(b=>b.getBoundingClientRect().right <= innerWidth)));
+      assert.ok(await frame.locator('svg').evaluate(el=>{
+        const bounds=el.getBoundingClientRect();
+        return Math.abs(bounds.width - innerWidth)<=1 && Math.abs(bounds.height - innerHeight)<=1;
+      }));
       await page.locator('#tab-preview').click();
       assert.equal(await element.getAttribute('src'),null);
       assert.ok(await page.locator('#view-preview img').isVisible());
@@ -53,7 +51,7 @@ const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'te
       await page.locator('.live-toggle').click();
       await wheel.waitFor();
       assert.deepEqual(errors,[]);
-      console.log(route,width,'CSS motion, JS controls, responsive bounds, screenshot tab and pause/resume passed');
+      console.log(route,width,'SVG motion, no script, responsive bounds, screenshot tab and playback controls passed');
       await context.close();
     }
     const reduced = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});

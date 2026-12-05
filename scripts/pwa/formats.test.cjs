@@ -16,6 +16,7 @@ test('detects Android format aliases and binary bytes before misleading names',(
   }
   assert.equal(F.detect({mime:'text/tab-separated-values; charset=utf-8'}),'tsv');
   assert.equal(F.detect({source:'<!-- hi --><svg viewBox="0 0 1 2"/>'}),'svg');
+  assert.equal(F.detect({source:'<?xml version="1.0"?><v:svg xmlns:v="http://www.w3.org/2000/svg" viewBox="0 0 4 4"/>'}),'svg');
   assert.equal(F.detect({source:'<!DOCTYPE html><p>hi</p>'}),'html');
   assert.equal(F.detect({source:'{"name":"example"}'}),'json');
   assert.equal(F.detect({source:'prefix\0binary'}),'binary');

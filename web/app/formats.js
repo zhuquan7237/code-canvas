@@ -68,7 +68,7 @@
     if (type.endsWith('+xml')) return 'xml';
     const head = String(source || '').slice(0,4096).trimStart();
     const prefix = head.replace(/^(?:(?:<\?[^>]*\?>|<!--[\s\S]*?-->)\s*)*/, '');
-    if (/^<svg(?:\s|\/?>)/i.test(prefix)) return 'svg';
+    if (/^<svg(?:\s|\/?>)/i.test(prefix) || /^<([A-Za-z_][\w.-]*):svg(?=[\s/>])[^>]*\sxmlns:\1\s*=\s*(['"])http:\/\/www\.w3\.org\/2000\/svg\2/.test(prefix)) return 'svg';
     if (/^(?:<!doctype\s+html\b|<\/?(?:html|head|body|main|div|p|h[1-6]|style|script|canvas|section|span|button|article|input|img|video|table|form)\b)/i.test(prefix)) return 'html';
     if (/^<\?xml\s/i.test(head)) return 'xml';
     if (/^(?:flowchart|graph|sequenceDiagram|stateDiagram(?:-v2)?|classDiagram|erDiagram|gantt|mindmap|timeline|pie)(?:\s|$)/.test(head)) return 'mermaid';

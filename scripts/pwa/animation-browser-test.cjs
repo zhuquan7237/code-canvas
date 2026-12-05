@@ -31,9 +31,28 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     ['wide-ride.svg','image/svg+xml'],
     ['motion.gif','image/gif']
   ].map(([name,mimeType])=>({name,mimeType,buffer:fs.readFileSync(path.join(samples,name))}));
+  // A valid standalone SVG may use qualified SVG names. Include a stylesheet
+  // animation, SMIL click event, local xlink:href, and untrusted script/URL.
+  files.push({name:'prefixed-animation.svg',mimeType:'image/svg+xml',buffer:Buffer.from(`
+    <?xml version="1.0"?>
+    <v:svg xmlns:v="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 100">
+      <v:style><![CDATA[
+        @media (prefers-reduced-motion: no-preference) {
+          #disk { animation: sweep 2s linear infinite alternate; }
+          @keyframes sweep { to { transform:translateX(80px); } }
+        }
+      ]]></v:style>
+      <v:defs><v:circle id="diskShape" cx="16" cy="25" r="12"/></v:defs>
+      <v:use id="disk" xlink:href="#diskShape" fill="#ca472b"/>
+      <v:rect id="trigger" x="12" y="60" width="23" height="23" fill="#219990"/>
+      <v:circle id="recipient" cx="100" cy="70" r="10"><v:animate attributeName="r" from="10" to="27" dur="0.2s" fill="freeze" begin="trigger.click"/></v:circle>
+      <v:script><![CDATA[document.querySelector('#recipient').remove()]]></v:script>
+      <v:image width="20" height="20" xlink:href="/not-permitted.svg" onload="this.remove()"/>
+    </v:svg>`.trim())});
+  files.push({name:'invalid-vector.svg',mimeType:'image/svg+xml',buffer:Buffer.from('<g><path d="M0 0"/></g>')});
   files.push({name:'local-motion-check.html',mimeType:'text/html',buffer:Buffer.from('<style>.dot{width:20px;height:20px;background:#e31;animation:go 2s linear infinite}@keyframes go{to{transform:translateX(100px)}}</style><div class="dot">A</div><script>document.querySelector(".dot").textContent="script-ran";</script><img src="/not-permitted.gif">')});
   await p.locator('#file-picker').setInputFiles(files);
-  await p.waitForFunction(()=>document.querySelectorAll('.documents .document').length===4);
+  await p.waitForFunction(()=>document.querySelectorAll('.documents .document').length===6);
   function card(name){return p.locator('.document').filter({has:p.getByText(name,{exact:true})});}
   const html=card('pelican-ride.html'),svg=card('wide-ride.svg'),guard=card('local-motion-check.html');
   const thumbFrame=doc=>doc.frameLocator('.live-thumb iframe');
@@ -70,6 +89,24 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
   await p.waitForFunction(()=>document.querySelectorAll('.live-thumb iframe').length===0);
   await p.emulateMedia({reducedMotion:'no-preference'});
   await p.waitForFunction(()=>document.querySelectorAll('.live-thumb iframe').length>=2);
+  await card('prefixed-animation.svg').getByRole('button',{name:/prefixed-animation.svg/}).first().click();
+  const prefixed=p.frameLocator('#preview'), disk=prefixed.locator('#disk');
+  assert.equal(await disk.evaluate(e=>e.getBBox().width),24);
+  await moving('prefixed SVG CSS with media query',()=>disk.evaluate(e=>getComputedStyle(e).transform));
+  assert.equal(await prefixed.locator('script').count(),0);
+  assert.equal(await prefixed.locator('image').getAttribute('xlink:href'),null);
+  assert.equal(await prefixed.locator('image').getAttribute('onload'),null);
+  await p.getByText(/此 SVG 包含脚本/).waitFor();
+  assert.equal(await prefixed.locator('#recipient').evaluate(e=>e.r.animVal.value),10);
+  await prefixed.locator('#trigger').click();
+  await delay(350);
+  assert.equal(await prefixed.locator('#recipient').evaluate(e=>e.r.animVal.value),27);
+  assert.ok(!requests.includes('/not-permitted.svg'));
+  await p.locator('#library-toggle').click();
+  await card('invalid-vector.svg').getByRole('button',{name:/invalid-vector.svg/}).first().click();
+  await p.getByText(/没有找到可绘制的 SVG 根元素/).waitFor();
+  assert.ok(await p.locator('#preview').isHidden());
+  await p.locator('#library-toggle').click();
   await ctx.setOffline(true);await p.reload();
   await htmlMove(thumbFrame(html),'offline authored HTML thumbnail');
   assert.deepEqual(errors,[]);
