@@ -6,6 +6,22 @@ if (gallery) {
   const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
   if (tabs.length && panels.every(Boolean)) {
     nav.setAttribute('role', 'tablist');
+    const frame = document.getElementById('live-frame');
+    const toggle = frame && gallery.querySelector('.live-toggle');
+    const reduced = frame ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    let playing = frame && !reduced.matches;
+    function syncDemo() {
+      if (!toggle) return;
+      const active = playing && !panels[0].hidden && !document.hidden;
+      frame.hidden = !active;
+      frame.parentElement.hidden = !active;
+      if (active && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+      if (!active) frame.removeAttribute('src');
+      toggle.textContent = playing ? toggle.dataset.pause : toggle.dataset.play;
+    }
+    toggle?.addEventListener('click', () => { playing = !playing; syncDemo(); });
+    reduced?.addEventListener?.('change', event => { playing = !event.matches; syncDemo(); });
+    if (frame) document.addEventListener('visibilitychange', syncDemo);
     const select = (index, focus = false) => {
       tabs.forEach((tab, i) => {
         const active = i === index;
@@ -13,6 +29,7 @@ if (gallery) {
         tab.tabIndex = active ? 0 : -1;
         panels[i].hidden = !active;
       });
+      syncDemo();
       if (focus) tabs[index].focus();
     };
     tabs.forEach((tab, i) => {

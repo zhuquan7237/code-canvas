@@ -36,7 +36,7 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
 .release-line>a{color:var(--peach-hi)}
 .product.gallery{min-width:0;background:linear-gradient(149deg,#242535,#181b25 64%);border:1px solid #42394a;border-radius:25px;padding:clamp(.75rem,1.85vw,1.3rem);box-shadow:0 22px 56px -26px #000b}
 .product-label{display:flex;align-items:center;justify-content:space-between;gap:.65rem;color:#e8d4d1;margin-bottom:.75rem;font:700 .78rem/1.5 ui-monospace,monospace;letter-spacing:.055em}
-.gallery-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.23rem;border:1px solid #514857;background:#161820;padding:.24rem;border-radius:12px;margin-bottom:.7rem}
+.gallery-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.23rem;border:1px solid #514857;background:#161820;padding:.24rem;border-radius:12px;margin-bottom:.7rem}
 .gallery-nav a{display:grid;place-items:center;min-height:44px;border-radius:8px;text-decoration:none;text-align:center;font-size:clamp(.75rem,1.4vw,.94rem);line-height:1.16;padding:.28rem;color:#f1e9ec;font-weight:660}
 .gallery-nav a:hover{background:#3a3548}
 .gallery-nav a[aria-selected=true]{background:var(--peach);color:var(--brand-ink)}
@@ -132,10 +132,11 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
 /* One moving indicator makes the relationship between the four views explicit. */
 @supports selector(:has(*)){
   .gallery-nav[role=tablist]{position:relative;isolation:isolate;--current:0}
-  .gallery-nav[role=tablist]::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:.24rem auto .24rem .24rem;width:calc((100% - 1.17rem) / 4);background:var(--peach);border-radius:8px;translate:calc(var(--current) * (100% + .23rem)) 0}
-  .gallery-nav:has(#tab-library[aria-selected=true]){--current:1}
-  .gallery-nav:has(#tab-code[aria-selected=true]){--current:2}
-  .gallery-nav:has(#tab-directory[aria-selected=true]){--current:3}
+  .gallery-nav[role=tablist]::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:.24rem auto .24rem .24rem;width:calc((100% - 1.4rem) / 5);background:var(--peach);border-radius:8px;translate:calc(var(--current) * (100% + .23rem)) 0}
+  .gallery-nav:has(#tab-preview[aria-selected=true]){--current:1}
+  .gallery-nav:has(#tab-library[aria-selected=true]){--current:2}
+  .gallery-nav:has(#tab-code[aria-selected=true]){--current:3}
+  .gallery-nav:has(#tab-directory[aria-selected=true]){--current:4}
   .gallery-nav a[aria-selected=true]{background:transparent}
   @media(prefers-reduced-motion:no-preference){.gallery-nav[role=tablist]::before{transition:translate .32s var(--ease)}}
 }
@@ -148,8 +149,12 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
 
 /* With no script, the same tabs still open panels using ordinary section links. */
 @supports selector(:has(*)){
-  .gallery-nav:not([role=tablist])+.gallery-slides:not(:has(.gallery-panel:target))>.gallery-panel:not(#view-preview),
+  .gallery-nav:not([role=tablist])+.gallery-slides:not(:has(.gallery-panel:target))>.gallery-panel:not(#view-live),
   .gallery-nav:not([role=tablist])+.gallery-slides:has(.gallery-panel:target)>.gallery-panel:not(:target){display:none}
 }
 .browser-note{align-self:center;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .browser-note a{display:inline-block;color:var(--peach-hi);margin-top:.5rem}
+
+.live-screen{width:min(100%,320px);aspect-ratio:390 / 690;border-radius:14px;overflow:hidden;background:#f6ead7}.live-screen iframe{display:block;width:100%;height:100%;border:0}
+
+.live-screen[hidden],.live-screen iframe[hidden]{display:none}.live-toggle{font:inherit;font-size:.85rem;color:var(--peach-hi);background:#262332;border:1px solid #605366;border-radius:10px;min-height:44px;padding:.4rem .8rem;cursor:pointer}

@@ -36,13 +36,13 @@ for lang, rel in [('zh','index.html'), ('en','en/index.html')]:
             if t == 'img':
                 assert 'alt' in a
                 self.imgs.append(a)
-            if t in ('a','link','img','video','source','track','script'):
-                self.links += [a[k] for k in ('href','src','poster') if k in a]
+            if t in ('a','link','img','video','source','track','script','iframe'):
+                self.links += [a[k] for k in ('href','src','poster','data-src') if k in a]
     p = Page()
     f = SITE/rel
     html = f.read_text()
     p.feed(html)
-    assert p.h1 == 1 and apk in p.links and {'workflow','android-gallery','android-demo','demo'} <= p.ids
+    assert p.h1 == 1 and apk in p.links and {'workflow','android-gallery','android-demo','demo','view-live'} <= p.ids
     assert ' autoplay' not in html
     assert f'android-walkthrough-{lang}.mp4' in html and f'android-walkthrough-{lang}.vtt' in html
     assert ('android-walkthrough-translation-en.vtt' in html) == (lang == 'zh')

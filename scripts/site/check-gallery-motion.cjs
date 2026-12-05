@@ -10,7 +10,7 @@ class FakeElement {
   addEventListener(name, fn) { this.handlers[name] = fn; }
   focus() { this.focused = true; }
 }
-const keys = ['preview','library','code','directory'];
+const keys = ['live','preview','library','code','directory'];
 const tabs = keys.map(key => new FakeElement({id:'tab-'+key,hash:'#view-'+key}));
 const panels = keys.map(key => new FakeElement({id:'view-'+key}));
 const nav = new FakeElement({querySelectorAll:() => tabs});
@@ -23,7 +23,7 @@ vm.runInNewContext(src('gallery.js'), {
   }
 });
 function selected(index) {
-  for (let i=0;i<4;i++) {
+  for (let i=0;i<keys.length;i++) {
     assert.equal(tabs[i].attrs['aria-selected'], String(i===index));
     assert.equal(tabs[i].attrs['aria-controls'], panels[i].id);
     assert.equal(tabs[i].tabIndex, i===index?0:-1);
@@ -36,14 +36,14 @@ selected(0);
 tabs[2].handlers.click({preventDefault(){}});
 selected(2);
 assert.ok(tabs[2].focused);
-keyAt(2,'End'); selected(3);
-keyAt(3,'ArrowRight'); selected(0);
-keyAt(0,'ArrowLeft'); selected(3);
-keyAt(3,'Home'); selected(0);
-location.hash='#view-library'; win.handlers.hashchange(); selected(1);
-location.hash='#unrelated'; win.handlers.hashchange(); selected(1);
+keyAt(2,'End'); selected(4);
+keyAt(4,'ArrowRight'); selected(0);
+keyAt(0,'ArrowLeft'); selected(4);
+keyAt(4,'Home'); selected(0);
+location.hash='#view-library'; win.handlers.hashchange(); selected(2);
+location.hash='#unrelated'; win.handlers.hashchange(); selected(2);
 tabs[3].handlers.click({ctrlKey:true,preventDefault(){assert.fail('modified click should keep native behavior')}});
-selected(1);
+selected(2);
 
 for(const reduced of [false,true]){
   let requested=0,observed=0,unobserved=0,entered=0;
