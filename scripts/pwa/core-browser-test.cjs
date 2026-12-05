@@ -44,6 +44,18 @@ const bytes = (name,s,mimeType='text/plain')=>({name,mimeType,buffer:Buffer.from
   await page.waitForFunction(()=>document.querySelector('#connection-label')?.textContent==='Offline ready');
   const pwaData=await page.evaluate(async()=>({manifest:await(await fetch('./manifest.webmanifest')).json(),icon:document.querySelector('header .brand img').naturalWidth}));
   assert.equal(pwaData.icon,64);assert.ok(pwaData.manifest.icons.every(icon=>icon.src.includes('coral')));
+  await page.locator('#new-button').click();
+  await page.locator('#name-input').fill('Declared.csv');
+  await page.locator('#name-format').selectOption('csv');
+  await page.locator('#name-form button[type=submit]').click();
+  await page.locator('#editor').evaluate(target=>{
+   const clip=new DataTransfer();clip.setData('text/plain','item,num\na,2');
+   target.dispatchEvent(new ClipboardEvent('paste',{clipboardData:clip,bubbles:true,cancelable:true}));
+  });
+  assert.equal(await page.locator('#format-select').inputValue(),'csv');
+  await page.locator('#apply-button').click();await page.locator('#structured-preview table').waitFor();
+  await page.locator('#document-menu-button').click();await page.locator('#remove-button').click();await page.locator('#delete-confirm').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#documents .doc-open').length===1);
   const list=page.locator('#documents .doc-open');
   await page.locator('#file-picker').setInputFiles([
    bytes('table.csv','part,value\nalpha,12\nbeta,2','text/csv'),

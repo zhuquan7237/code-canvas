@@ -425,7 +425,7 @@ function insertPaste(text){
  const doc=current(), editor=$('editor');if(!doc||typeof text!=='string')return;
  if(editor.value.length+text.length-(editor.selectionEnd-editor.selectionStart)>LIMIT){toast('characterLimit');return;}
  if(!storageReady||isReadOnly(doc))return;
- if(!editor.value.trim()&&text.trim()){doc.format=guessFormat(text);$('format-select').value=doc.format;}
+ // Keep the explicit file type when the first content is pasted.
  editor.setRangeText(text,editor.selectionStart,editor.selectionEnd,'end');updateEditor();
 }
 function createFromPaste(text,hint=''){
@@ -618,7 +618,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){
   const timeout=setTimeout(()=>port.port1.close(),3500);
   port.port1.onmessage=event=>{
    clearTimeout(timeout);port.port1.close();
-   offlineReady=event.data==='20261205-parity1';updateConnection();
+   offlineReady=event.data==='20261205-parity2';updateConnection();
   };
   worker.postMessage({type:'code-canvas-revision'},[port.port2]);
  };
