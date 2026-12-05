@@ -1,0 +1,9 @@
+{
+  "version": "0.7.2",
+  "version_code": 80,
+  "min_android": "8.0",
+  "published": "2026-11-27",
+  "sha256": "8675786a291edb421aeb39e0a571b0535c1cc5b37946f0a6b9e5b27aa728986e",
+  "repository": "https://github.com/zhuquan7237/code-canvas",
+  "canonical": "https://canvas.zhuquan.xyz/"
+}
