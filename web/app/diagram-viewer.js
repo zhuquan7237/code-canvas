@@ -71,7 +71,9 @@
       if (!active) return;
       frame.contentWindow?.postMessage({
         channel: 'code-canvas-diagram-v1', source, zh,
-        dark: window.matchMedia?.('(prefers-color-scheme: dark)').matches === true
+        dark: document.documentElement.dataset.theme === 'dark'
+          || (document.documentElement.dataset.theme !== 'light'
+            && window.matchMedia?.('(prefers-color-scheme: dark)').matches === true)
       }, '*');
     }, {once: true});
     frame.src = frameUrl;

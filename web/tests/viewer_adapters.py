@@ -3,6 +3,9 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from pathlib import Path
 import base64, hashlib, json, os, re, time
+from collections import Counter
+from io import BytesIO
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parents[1] / 'app'
@@ -92,6 +95,28 @@ with sync_playwright() as p:
         assert page.frame_locator('#content iframe').locator('img').evaluate('img=>img.complete && img.naturalWidth>1')
         assert page.evaluate('document.querySelector("#content iframe").contentDocument === null')
         print("Mermaid rendered",diagram.splitlines()[0])
+    cjk = 'flowchart TD\n  A[导入] --> B[预览]\n  B --> C[保存]'
+    for theme in ('light','dark'):
+        # Opposite OS theme catches adapter theme requests that ignore app choice.
+        page.emulate_media(color_scheme='dark' if theme=='light' else 'light')
+        page.evaluate('([theme, source]) => {window.dispose?.(); document.documentElement.dataset.theme=theme; document.querySelector("#content").style.backgroundColor=theme==="light"?"#ffffff":"#17191a";window.dispose=CodeCanvasDiagram.mount(document.querySelector("#content"),source,{locale:"zh-CN"});}',[theme,cjk])
+        until('document.querySelector("#content iframe")?.style.visibility === "visible"')
+        img=page.frame_locator('#content iframe').locator('img')
+        screen=Image.open(BytesIO(img.screenshot())).convert('RGB')
+        fill, ink = ((238,238,238),(0,0,0)) if theme=='light' else ((31,32,32),(204,204,204))
+        pixels=screen.load()
+        x=screen.width//4
+        edges=[y for y in range(1,screen.height) if (pixels[x,y]==fill)!=(pixels[x,y-1]==fill)]
+        boxes=[(lo,hi) for lo,hi in zip(edges,edges[1:]) if hi-lo>24 and pixels[x,lo]==fill]
+        assert len(boxes)==3, (theme, 'expected three visibly styled nodes', edges)
+        for lo,hi in boxes:
+            # Contrast must come from the label pixels *inside* the node,
+            # not the arrows or borders. This fails on black-on-black text.
+            cropped=screen.crop((screen.width//3,lo+9,screen.width*2//3,hi-9))
+            data=cropped.tobytes()
+            counts=Counter(data[index:index+3] for index in range(0,len(data),3))
+            assert counts[bytes(ink)]>20, (theme,'label missing contrasting pixels',counts.most_common(4))
+        print('Mermaid CJK flowchart: all three labels visibly contrast in',theme,'theme')
     for diagram in ['flowchart TD\n  A[Text]\n  click A "https://example.invalid/mermaid-link"','%%{init: { "securityLevel": "loose" }}%%\nflowchart TD\nA[demo]','---\nconfig:\n securityLevel: loose\n---\nflowchart TD\nA[demo]','invalid graph']:
         page.evaluate('source => {window.dispose?.();window.dispose = CodeCanvasDiagram.mount(document.querySelector("#content"), source, {locale:"en"});}',diagram)
         until('document.querySelector("#content [role=status]")?.textContent?.startsWith("Invalid or unsupported")',timeout=12000)
