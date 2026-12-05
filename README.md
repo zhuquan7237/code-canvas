@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | [<img src="web/site/media/android-gallery-preview.webp" alt="SVG 预览：夕阳下骑车的鹈鹕" width="190">](web/site/media/android-gallery-preview.webp) | [<img src="web/site/media/android-gallery-library.webp" alt="作品库网格，带 HTML 和 SVG 缩略图" width="190">](web/site/media/android-gallery-library.webp) | [<img src="web/site/media/android-gallery-code.webp" alt="同一个鹈鹕 SVG 的源码编辑界面" width="190">](web/site/media/android-gallery-code.webp) | [<img src="web/site/media/android-gallery-directory.webp" alt="作品目录侧栏，带格式筛选" width="190">](web/site/media/android-gallery-directory.webp) |
 
-以上是安卓版应用截图。点击图片查看原尺寸，也可以到[官网切换浏览](https://canvas.zhuquan.xyz/#android-gallery)。另附的预览切源码短片录自安卓模拟器。
+以上是安卓版应用截图。点击图片查看原尺寸，也可以到[官网切换浏览](https://canvas.zhuquan.xyz/#android-gallery)。完整演示使用安卓模拟器和正式版 APK 录制。[看安卓操作演示（中文旁白、中英字幕）](https://canvas.zhuquan.xyz/#android-demo)。网页版另有独立演示。
 
 ## 安卓版能做什么
 
