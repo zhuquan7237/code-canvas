@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | [<img src="web/site/media/android-gallery-preview.webp" alt="SVG preview of a pelican riding a bicycle at sunset" width="190">](web/site/media/android-gallery-preview.webp) | [<img src="web/site/media/android-gallery-library.webp" alt="Project grid with HTML and SVG thumbnails" width="190">](web/site/media/android-gallery-library.webp) | [<img src="web/site/media/android-gallery-code.webp" alt="The source editor for the same pelican SVG" width="190">](web/site/media/android-gallery-code.webp) | [<img src="web/site/media/android-gallery-directory.webp" alt="Project directory drawer with format filtering" width="190">](web/site/media/android-gallery-directory.webp) |
 
-Android app screenshots. Click an image for its original dimensions, or [browse the interactive gallery](https://canvas.zhuquan.xyz/en/#android-gallery). The walkthrough was recorded in an Android emulator using the official release APK. [Watch the Android walkthrough (English narration and captions)](https://canvas.zhuquan.xyz/en/#android-demo). The browser edition has a separate walkthrough.
+Android app screenshots. Click an image for its original dimensions, or [browse the interactive gallery](https://canvas.zhuquan.xyz/en/#android-gallery). The walkthrough was recorded in an Android emulator using the official release APK. [Watch the Android walkthrough (English narration and captions)](https://canvas.zhuquan.xyz/en/#android-demo).
 
 ## What Android can do
 
@@ -21,7 +21,7 @@ Android app screenshots. Click an image for its original dimensions, or [browse 
 
 ## Prefer a browser?
 
-[Open the web edition](https://canvas.zhuquan.xyz/app/?lang=en) to preview, edit and export HTML and SVG locally. Its previews do not execute scripts. Web drafts do not sync with the Android app. [Browser walkthrough](https://canvas.zhuquan.xyz/en/#demo).
+[Open the web edition](https://canvas.zhuquan.xyz/app/?lang=en) for batch import, format filters, local editing and comparison, and previews for HTML, SVG, tables, Mermaid, PDF and saved notebook output. The web app blocks user scripts and does not integrate with Android’s selected-text menu. Files do not sync with Android. See [supported workflows and differences](docs/PWA-PARITY.md).
 
 ## Development
 

@@ -144,3 +144,45 @@ dialog::backdrop{background:var(--scrim)}
 @media(max-width:500px){dialog[open]{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0}.dialog-content{padding-bottom:max(18px,env(safe-area-inset-bottom))}}
 @media(max-height:520px) and (orientation:landscape){.preview-surface{height:max(180px,54svh)}.preview-panel.fullscreen .preview-surface{height:100%}}
 @media(prefers-reduced-motion:reduce){.screen-enter,.library-enter,.tab-enter{animation:none}}
+
+/* Android-aligned file tools and bounded native web previews. */
+.gallery-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto}
+.gallery-head>h2{min-width:0}
+.category-label{min-width:0}
+.category-label select{max-width:min(28vw,12rem);min-height:44px;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding-inline:7px;color:var(--ink);font:inherit;font-size:.82rem}
+@media(max-width:540px){
+ .gallery-head{grid-template-columns:minmax(0,1fr) auto auto}
+ .gallery-head>h2{grid-column:1/-1}
+ .category-label select{max-width:100%;width:100%}
+ #catalog-button{padding-inline:.65rem}
+ .code-actions .nav-actions{margin-inline-start:0;width:100%}
+}
+.structured-preview{min-inline-size:0;width:100%;height:100%;overflow:auto;background:var(--surface);padding:clamp(.6rem,3vw,1.35rem);color:var(--ink);overflow-wrap:anywhere}
+.structured-preview>img{display:block;max-width:100%;max-height:calc(100% - 2.4rem);height:auto;margin:0 auto 1rem;object-fit:contain}
+.structured-preview>a{display:inline-block;margin:.65rem 0 .4rem}
+.cc-format-preview{max-width:100%;min-width:0}
+.cc-format-preview :is(td,th,pre){font:inherit;font-family:ui-monospace,monospace}
+.cc-format-preview :is(td,th){padding:.4rem .56rem;border:1px solid var(--line)}
+.cc-format-preview table{border-spacing:0;max-width:100%}
+.cc-format-table-scroll{max-width:100%;overflow:auto}
+.cc-format-preview pre{overflow:auto;padding:.45rem .55rem;background:var(--subtle);border-radius:8px;white-space:pre-wrap}
+.cc-format-preview details{margin:.35rem 0}
+.cc-format-preview summary{cursor:pointer}
+.cc-format-note{color:var(--secondary);font-size:.86rem}
+.cc-format-filter{max-width:100%;min-height:44px}
+.cc-format-outline{padding-inline-start:1.45em}
+.catalog-list,.compare-result{list-style:none;margin:0;padding:0;max-height:min(44svh,26rem);overflow:auto}
+.catalog-list li+li{margin-top:.35rem}
+.catalog-list button{width:100%;justify-content:start;text-align:start;overflow-wrap:anywhere}
+.compare-result li{padding:.25rem .45rem;font:.85rem/1.35 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffd9db;background:#522536}
+.compare-result li[data-added=true]{color:#ccf6dc;background:#244438}
+.dialog-content input[type="checkbox"]{min-height:initial}
+.code-actions .nav-actions button{min-width:0}
+
+:root[data-theme=light]{color-scheme:light;--page:#f5f7fa;--surface:#fff;--subtle:#e9eef6;--ink:#18202d;--secondary:#536173;--selected:#c9dcff;--selected-text:#163360;--accent:#1857b4;--line:#a8b3c3;--line-soft:#d9e0eb;--danger:#a72d39;--pressed:#e1e7f0;--scrim:#18223670;--html:#385791;--svg:#62438c;--text:#3e665a}
+:root[data-theme=dark]{color-scheme:dark;--page:#0d1420;--surface:#151e2c;--subtle:#202c3d;--ink:#e9eff9;--secondary:#aebdd1;--selected:#9dbfff;--selected-text:#142840;--accent:#a9c6ff;--line:#67768b;--line-soft:#324054;--danger:#ffb5ba;--pressed:#26374e;--scrim:#0008;--html:#b0c9fa;--svg:#e0c6f8;--text:#acd7c5}
+.editor-surface{display:grid;grid-template-columns:minmax(2.7em,max-content) minmax(0,1fr);margin:.55rem 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);direction:ltr}
+.editor-surface #editor{min-width:0;height:clamp(210px,59svh,670px);border:0;border-radius:0;resize:none;padding:12px}
+#line-numbers{box-sizing:border-box;margin:0;height:clamp(210px,59svh,670px);overflow:hidden;scrollbar-width:none;font:1rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:right;padding:12px 7px 36px;color:var(--secondary);background:var(--subtle);border-inline-end:1px solid var(--line-soft);user-select:none}
+.editor-keys{display:flex;gap:.35rem .42rem;flex-wrap:wrap;margin-block:.35rem}
+.editor-keys .control{border-radius:9px;font-family:ui-monospace,monospace;min-width:40px;min-height:43px;padding-inline:.55rem}

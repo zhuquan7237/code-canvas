@@ -6,22 +6,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1420" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="A local-first HTML, SVG and text workspace.">
+  <meta name="description" content="A local-first workspace to import, preview, edit and compare files.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Code Canvas">
   <title>代码画布 · Code Canvas</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=android3">
-  <script src="./vector-fit.js?v=android3" defer></script>
-  <script src="./app.js?v=android3" defer></script>
+  <link rel="icon" href="./icon-coral-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="./icon-coral-touch-180.png" sizes="180x180">
+  <link rel="stylesheet" href="./styles.css?v=parity1">
+  <script src="./vector-fit.js?v=parity1" defer></script>
+  <script src="./formats.js?v=parity1" defer></script>
+  <script src="./library-store.js?v=parity1" defer></script>
+  <script src="./workbench.js?v=parity1" defer></script>
+  <script src="./pdf-viewer.js" defer></script>
+  <script src="./diagram-viewer.js" defer></script>
+  <script src="./app.js?v=parity1" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace" data-text="skip">跳到工作区</a>
   <header class="nav wrap">
     <button id="library-toggle" class="icon control back" type="button" data-label="back" aria-label="返回作品库" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button>
-    <div class="brand" id="library-title"><img width="32" height="32" src="./icon.svg" alt=""><h1 data-text="brand">代码画布</h1></div>
+    <div class="brand" id="library-title"><img width="32" height="32" src="./icon-coral-64.png" alt=""><h1 data-text="brand">代码画布</h1></div>
     <h1 id="document-title" tabindex="-1" hidden></h1>
     <div class="nav-actions" id="library-tools">
       <button id="new-button" class="icon control" type="button" data-label="new" aria-label="新建"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -37,9 +42,11 @@
         <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg><input id="search" type="search" data-label="findStudy" aria-label="搜索文件或代码" autocomplete="off"></label>
         <button id="import-button" type="button" class="control outline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/></svg><span data-text="import">导入文件</span></button>
       </div>
-      <input id="file-picker" type="file" hidden accept=".svg,.html,.htm,.txt,.md,.css,.js,.json,.xml,text/plain,text/html,image/svg+xml">
+      <input id="file-picker" type="file" hidden multiple>
       <div class="gallery-head">
         <h2 id="document-count">我的文件 · 0</h2>
+        <label class="category-label"><span class="sr-only" data-text="filter">格式筛选</span><select id="category"></select></label>
+        <button id="catalog-button" type="button" class="control outline" data-text="catalog">目录</button>
         <div class="view-chooser" role="group" data-label="viewMode">
           <button id="view-list" type="button" class="icon control" aria-pressed="false" data-label="listView" aria-label="列表视图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h.01M8 6h12M4 12h.01M8 12h12M4 18h.01M8 18h12"/></svg></button>
           <button id="view-grid" type="button" class="icon control" aria-pressed="true" data-label="galleryView" aria-label="网格视图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4Zm10 0h6v6h-6ZM4 14h6v6H4Zm10 0h6v6h-6Z"/></svg></button>
@@ -72,7 +79,7 @@
             <div class="preview-spacer" id="preview-spacer">
               <div class="preview-content" id="preview-content">
                 <iframe id="preview" title="代码预览" data-title="frame" sandbox="" referrerpolicy="no-referrer"></iframe>
-                <pre id="plain-preview" hidden></pre>
+                <pre id="plain-preview" hidden></pre><div id="structured-preview" class="structured-preview" tabindex="0" hidden></div>
               </div>
             </div>
           </div>
@@ -93,10 +100,11 @@
       <section id="code-panel" class="code-panel" role="tabpanel" aria-labelledby="tab-code" hidden>
         <div class="code-actions">
           <label for="format-select" data-text="format">格式</label><select id="format-select"><option value="html">HTML</option><option value="svg">SVG</option><option value="text" data-text="plain">纯文本</option></select>
-          <div class="nav-actions"><button id="paste-button" type="button" class="control outline" data-text="paste">粘贴</button><button id="apply-button" type="button" class="primary control" data-text="apply">应用并预览</button></div>
+          <div class="nav-actions"><button id="undo-button" class="control outline" type="button" data-text="undo">撤销</button><button id="redo-button" class="control outline" type="button" data-text="redo">重做</button><button id="find-button" class="control outline" type="button" data-text="find">查找替换</button><button id="goto-button" class="control outline" type="button" data-text="gotoLine">转到行</button><button id="copy-code" class="control outline" type="button" data-text="copyCode">复制</button><button id="paste-button" type="button" class="control outline" data-text="paste">粘贴</button><button id="apply-button" type="button" class="primary control" data-text="apply">应用并预览</button></div>
         </div>
         <label for="editor" class="sr-only" data-text="sourceEditor">代码编辑器</label>
-        <textarea id="editor" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="524288"></textarea>
+        <div class="editor-surface"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="editor" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="524288"></textarea></div>
+        <div id="editor-keys" class="editor-keys" role="group" data-label="editorKeys"><button type="button" class="control outline" data-token="tab">Tab</button><button type="button" class="control outline" data-token="()">( )</button><button type="button" class="control outline" data-token="{}">{ }</button><button type="button" class="control outline" data-token="[]">[ ]</button><button type="button" class="control outline" data-token="&lt;&gt;">&lt; &gt;</button><button type="button" class="control outline" data-token="=">=</button></div>
         <div class="code-foot subtitle"><span id="save-state" data-text="saved">已保存在本机</span><span id="source-count"></span></div>
       </section>
     </section>
@@ -104,22 +112,44 @@
   <div id="status" role="status" aria-live="polite"></div>
   <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-content">
     <h2 id="about-title" data-text="settings">设置</h2><p data-text="aboutPort">网页编辑器。文件只存在当前浏览器，不会同步。</p>
-    <p class="subtitle" data-text="sandbox">隔离预览 · 禁用脚本与联网</p>
+    <p class="subtitle" data-text="sandbox">隔离预览 · 禁用脚本与联网</p><label for="theme-select" data-text="theme">主题</label><select id="theme-select"></select>
     <div class="sheet-actions"><button id="install-button" class="control outline" type="button" data-text="install">安装应用</button><button id="language-button" class="control outline" type="button" lang="en">English</button></div>
     <a class="external" href="https://github.com/zhuquan7237/code-canvas" rel="noopener noreferrer">GitHub ↗</a>
     <form method="dialog"><button class="control primary" data-text="close">关闭</button></form>
   </div></dialog>
   <dialog id="document-menu" aria-labelledby="doc-menu-title"><div class="dialog-content">
     <h2 id="doc-menu-title" data-text="actions">文件操作</h2>
-    <div class="sheet-actions"><button type="button" id="export-button" class="control outline" data-text="export">导出</button><button type="button" id="rename-button" class="control outline" data-text="rename">重命名</button><button type="button" id="remove-button" class="control outline danger" data-text="remove">删除文件</button></div>
+    <div class="sheet-actions"><button type="button" id="export-button" class="control outline" data-text="export">导出</button><button type="button" id="share-button" class="control outline" data-text="share">分享</button><button type="button" id="compare-button" class="control outline" data-text="compare">对比</button><button type="button" id="rename-button" class="control outline" data-text="rename">重命名</button><button type="button" id="remove-button" class="control outline danger" data-text="remove">删除文件</button></div>
     <form method="dialog"><button class="control primary" data-text="close">关闭</button></form>
   </div></dialog>
   <dialog id="paste-dialog" aria-labelledby="paste-title"><form class="dialog-content" id="paste-form">
     <h2 id="paste-title" data-text="paste">粘贴</h2><label for="paste-input" data-text="pasteFallback">请在下方手动粘贴。</label><textarea id="paste-input" required maxlength="524288" spellcheck="false" autocapitalize="off"></textarea>
+    <label id="paste-block-label" for="paste-blocks" hidden data-text="blockChoice">选择代码块</label><select id="paste-blocks" hidden></select>
     <div class="dialog-actions"><button type="button" class="control outline" data-close="paste-dialog" data-text="cancel">取消</button><button class="control primary" type="submit" data-text="createFromPaste">创建文件</button></div>
   </form></dialog>
   <dialog id="install-dialog" aria-labelledby="install-title"><div class="dialog-content"><h2 id="install-title" data-text="install">安装应用</h2><p data-text="installHelp">在 iPhone／iPad Safari 中点「分享 → 添加到主屏幕」。Android Chrome 可打开菜单选择「安装应用」或「添加到主屏幕」。</p><p class="subtle" data-text="offlineHelp">首次打开后等待「可离线使用」提示。在同一个浏览器或已安装的网页应用中使用。</p><form method="dialog"><button class="control primary" data-text="close">关闭</button></form></div></dialog>
   <dialog id="name-dialog" aria-labelledby="name-title"><form id="name-form" class="dialog-content"><h2 id="name-title"></h2><label for="name-input" data-text="name">文件名</label><input id="name-input" required maxlength="80"><label for="name-format" data-text="format">格式</label><select id="name-format"><option value="html">HTML</option><option value="svg">SVG</option><option value="text" data-text="plain">纯文本</option></select><div class="dialog-actions"><button type="button" class="control" data-close="name-dialog" data-text="cancel">取消</button><button class="control primary" type="submit" data-text="confirm">确定</button></div></form></dialog>
   <dialog id="delete-dialog" aria-labelledby="delete-title"><div class="dialog-content"><h2 id="delete-title" data-text="remove">删除作品</h2><p id="delete-message"></p><div class="dialog-actions"><button type="button" class="control" data-close="delete-dialog" data-text="cancel">取消</button><button id="delete-confirm" type="button" class="control danger" data-text="remove">删除作品</button></div></div></dialog>
+  <dialog id="catalog-dialog" aria-labelledby="catalog-title"><div class="dialog-content">
+    <h2 id="catalog-title" data-text="catalog">作品目录</h2><label for="catalog-category" data-text="filter">格式筛选</label><select id="catalog-category"></select>
+    <ul id="catalog-list" class="catalog-list"></ul>
+    <form method="dialog"><button class="control primary" data-text="close">关闭</button></form>
+  </div></dialog>
+  <dialog id="find-dialog" aria-labelledby="find-title"><form class="dialog-content" id="find-form">
+    <h2 id="find-title" data-text="find">查找替换</h2>
+    <label for="find-needle" data-text="findText">查找内容</label><input id="find-needle" required>
+    <label for="find-replacement" data-text="replaceText">替换为</label><input id="find-replacement">
+    <label><input id="find-case" type="checkbox"> <span data-text="matchCase">区分大小写</span></label>
+    <div class="sheet-actions"><button type="submit" class="control outline" data-text="findNext">下一个</button><button type="button" class="control outline" id="replace-one" data-text="replaceOne">替换当前</button><button type="button" class="control outline" id="replace-all" data-text="replaceAll">全部替换</button></div>
+    <p role="status" id="find-status" class="subtle"></p><button type="button" class="control primary" data-close="find-dialog" data-text="close">关闭</button>
+  </form></dialog>
+  <dialog id="compare-dialog" aria-labelledby="compare-title"><form class="dialog-content" id="compare-form">
+    <h2 id="compare-title" data-text="compare">逐行对比</h2>
+    <label for="compare-left" data-text="before">原文件</label><select id="compare-left"></select>
+    <label for="compare-right" data-text="after">对照文件</label><select id="compare-right"></select>
+    <div class="sheet-actions"><button type="submit" class="control primary" data-text="compare">对比</button><button type="button" class="control outline" id="compare-swap" data-text="swap">交换</button></div>
+    <p role="status" id="compare-status" class="subtle"></p><ul id="compare-result" class="compare-result"></ul>
+    <button type="button" class="control outline" data-close="compare-dialog" data-text="close">关闭</button>
+  </form></dialog>
 </body>
 </html>

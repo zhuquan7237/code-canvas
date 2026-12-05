@@ -151,3 +151,5 @@ h1{font-size:clamp(3rem,6.8vw,6.15rem);letter-spacing:-.07em;line-height:.99;mar
   .gallery-nav:not([role=tablist])+.gallery-slides:not(:has(.gallery-panel:target))>.gallery-panel:not(#view-preview),
   .gallery-nav:not([role=tablist])+.gallery-slides:has(.gallery-panel:target)>.gallery-panel:not(:target){display:none}
 }
+.browser-note{align-self:center;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.browser-note a{display:inline-block;color:var(--peach-hi);margin-top:.5rem}

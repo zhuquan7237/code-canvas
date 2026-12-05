@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | [<img src="web/site/media/android-gallery-preview.webp" alt="SVG 预览：夕阳下骑车的鹈鹕" width="190">](web/site/media/android-gallery-preview.webp) | [<img src="web/site/media/android-gallery-library.webp" alt="作品库网格，带 HTML 和 SVG 缩略图" width="190">](web/site/media/android-gallery-library.webp) | [<img src="web/site/media/android-gallery-code.webp" alt="同一个鹈鹕 SVG 的源码编辑界面" width="190">](web/site/media/android-gallery-code.webp) | [<img src="web/site/media/android-gallery-directory.webp" alt="作品目录侧栏，带格式筛选" width="190">](web/site/media/android-gallery-directory.webp) |
 
-以上是安卓版应用截图。点击图片查看原尺寸，也可以到[官网切换浏览](https://canvas.zhuquan.xyz/#android-gallery)。完整演示使用安卓模拟器和正式版 APK 录制。[看安卓操作演示（中文旁白、中英字幕）](https://canvas.zhuquan.xyz/#android-demo)。网页版另有独立演示。
+以上是安卓版应用截图。点击图片查看原尺寸，也可以到[官网切换浏览](https://canvas.zhuquan.xyz/#android-gallery)。完整演示使用安卓模拟器和正式版 APK 录制。[看安卓操作演示（中文旁白、中英字幕）](https://canvas.zhuquan.xyz/#android-demo)。
 
 ## 安卓版能做什么
 
@@ -21,7 +21,7 @@
 
 ## 只想用浏览器？
 
-[打开网页版](https://canvas.zhuquan.xyz/app/?lang=zh)。网页版支持 HTML/SVG 的本地预览、编辑与导出，不执行预览中的脚本，不与安卓同步草稿，也不是安卓完整版。[网页版演示](https://canvas.zhuquan.xyz/#demo)和安卓演示分开。
+[打开网页版](https://canvas.zhuquan.xyz/app/?lang=zh)。网页版支持批量导入、格式筛选、画布预览、编辑和逐行对比，并能浏览表格、Mermaid、PDF 以及 Notebook 的已有输出。文件存在当前浏览器，不同步到安卓。用户脚本和安卓系统长按菜单不在网页端开放，详见[功能与差异](docs/PWA-PARITY.md)。
 
 ## 开发
 
